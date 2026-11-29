@@ -1,4 +1,4 @@
-﻿#if SUBNAUTICA
+#if SUBNAUTICA
 using System;
 using System.IO;
 using BepInEx;
@@ -53,7 +53,22 @@ public class InputExample : BaseUnityPlugin
         
         if (GameInput.GetButtonDown(PrintButton))
         {
-            ErrorMessage.AddDebug("Button 1 was pressed!");
+            ErrorMessage.AddDebug("Button 1 primary or secondary was pressed!");
+        }
+
+        if (GameInputHandler.GetButtonDown(PrintButton, GameInput.BindingSet.Primary))
+        {
+            ErrorMessage.AddDebug("Button 1 primary was pressed!");
+        }
+
+        if (GameInputHandler.GetButtonDown(PrintButton, GameInput.BindingSet.Secondary))
+        {
+            ErrorMessage.AddDebug("Button 1 secondary was pressed!");
+        }
+
+        if (GameInputHandler.GetAllBindingsDown(PrintButton))
+        {
+            ErrorMessage.AddDebug("Button 1 primary and secondary (or just primary if no secondary is bound) were pressed!");
         }
         
         if (GameInput.GetButtonDown(PrintHelloButton))

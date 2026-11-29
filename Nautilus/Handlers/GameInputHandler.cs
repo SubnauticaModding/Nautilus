@@ -1,4 +1,11 @@
-﻿namespace Nautilus.Handlers;
+#if SUBNAUTICA
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+#endif
+
+namespace Nautilus.Handlers;
 
 /// <summary>
 /// A handler class for dealing with the game's UnityEngine.InputSystem implementation.
@@ -715,4 +722,135 @@ public static class GameInputHandler
             public static readonly string RightTrigger = "<Gamepad>/rightTrigger";
         }
     }
+
+#if SUBNAUTICA
+
+    private sealed class BindingState
+    {
+        public int Frame;
+        public bool Held;
+        public bool Down;
+        public bool Up;
+    }
+
+
+    private static readonly Dictionary<(GameInput.Button Button, GameInput.Device Device, GameInput.BindingSet BindingSet), BindingState> _states = [];
+
+
+    // Check if a button is bound for a specific device and binding set (primary or secondary)
+    //  specific device, specific binding set
+    public static bool IsBound(GameInput.Button button, GameInput.Device device, GameInput.BindingSet bindingSet) => !string.IsNullOrWhiteSpace(GameInput.GetBinding(device, button, bindingSet));
+
+    // Check if a button is bound for a specific device, but any binding set (primary or secondary)
+    //  specific device, any binding set
+    public static bool IsBound(GameInput.Button button, GameInput.Device device) => GameInput.AllBindingSets.Any(bindingSet => IsBound(button, device, bindingSet));
+
+    // Check if a button is bound for a specific binding set (primary or secondary), but any device
+    //  any device, specific binding set
+    public static bool IsBound(GameInput.Button button, GameInput.BindingSet bindingSet) => GameInput.AllDevices.Any(device => IsBound(button, device, bindingSet));
+
+    // Check if a button is bound for any device and any binding set (either primary or secondary, not specific)
+    //  any device, any binding set
+    public static bool IsBound(GameInput.Button button) => GameInput.AllBindingSets.Any(bindingSet => IsBound(button, bindingSet));
+
+
+    // True when both primary and secondary bindings are held down for a given button, but for a specific device
+    // If only a primary, or only a secondary is bound, falls back to just checking whichever one is bound
+    private static bool IsDeviceFullyHeld(GameInput.Button button, GameInput.Device device)
+    {
+        var states = GameInput.AllBindingSets.Select(bindingSet => GetBindingState(button, device, bindingSet)).OfType<BindingState>().ToArray();
+        return states.Length > 0 && states.All(state => state.Held);
+    }
+
+
+    // True when both primary and secondary bindings are held down for a given button
+    // If only a primary, or only a secondary is bound, falls back to just checking whichever one is bound
+    public static bool GetAllBindingsHeld(GameInput.Button button) => GameInput.AllDevices.Any(device => IsDeviceFullyHeld(button, device));
+    public static bool GetAllBindingsHeld(GameInput.Button button, GameInput.Device device) => IsDeviceFullyHeld(button, device);
+
+
+    // True on the frame that both primary and secondary are down at the same time for a given button
+    // If only a primary, or only a secondary is bound, falls back to just checking whichever one is bound
+    public static bool GetAllBindingsDown(GameInput.Button button) => GameInput.AllDevices.Any(device => GetAllBindingsDown(button, device));
+    public static bool GetAllBindingsDown(GameInput.Button button, GameInput.Device device) => IsDeviceFullyHeld(button, device) && GameInput.AllBindingSets.Any(bindingSet => GetButtonDown(button, device, bindingSet));
+
+
+    // True on the frame that both primary and secondary bindings were being held, but then either of them were released
+    // True when both primary and secondary are released in the same frame, but a lot less likely to happen
+    // If only a primary, or only a secondary is bound, falls back to just checking whichever one is bound
+    public static bool GetAllBindingsUp(GameInput.Button button, GameInput.Device device) => (GetButtonUp(button, device, GameInput.BindingSet.Primary) 
+        && (!IsBound(button, device, GameInput.BindingSet.Secondary) 
+        || GetButtonHeld(button, device, GameInput.BindingSet.Secondary) 
+        || GetButtonUp(button, device, GameInput.BindingSet.Secondary))) 
+        || (GetButtonUp(button, device, GameInput.BindingSet.Secondary) 
+        && (!IsBound(button, device, GameInput.BindingSet.Primary) 
+        || GetButtonHeld(button, device, GameInput.BindingSet.Primary) 
+        || GetButtonUp(button, device, GameInput.BindingSet.Primary)));
+    public static bool GetAllBindingsUp(GameInput.Button button) => GameInput.AllDevices.Any(device => GetAllBindingsUp(button, device));
+
+
+    // These are just like the vanilla methods except let you specify device, and check primary/secondary states independently
+
+    // any device, specific binding set
+    public static bool GetButtonHeld(GameInput.Button button, GameInput.BindingSet bindingSet) => GameInput.AllDevices.Any(device => GetButtonHeld(button, device, bindingSet));
+    public static bool GetButtonDown(GameInput.Button button, GameInput.BindingSet bindingSet) => GameInput.AllDevices.Any(device => GetButtonDown(button, device, bindingSet));
+    public static bool GetButtonUp(GameInput.Button button, GameInput.BindingSet bindingSet) => GameInput.AllDevices.Any(device => GetButtonUp(button, device, bindingSet));
+
+    // specific device, any binding set
+    public static bool GetButtonHeld(GameInput.Button button, GameInput.Device device) => GameInput.AllBindingSets.Any(bindingSet => GetButtonHeld(button, device, bindingSet));
+    public static bool GetButtonDown(GameInput.Button button, GameInput.Device device) => GameInput.AllBindingSets.Any(bindingSet => GetButtonDown(button, device, bindingSet));
+    public static bool GetButtonUp(GameInput.Button button, GameInput.Device device) => GameInput.AllBindingSets.Any(bindingSet => GetButtonUp(button, device, bindingSet));
+
+    // specific device, specific binding set
+    public static bool GetButtonHeld(GameInput.Button button, GameInput.Device device, GameInput.BindingSet bindingSet) => GetBindingState(button, device, bindingSet)?.Held ?? false;
+    public static bool GetButtonDown(GameInput.Button button, GameInput.Device device, GameInput.BindingSet bindingSet) => GetBindingState(button, device, bindingSet)?.Down ?? false;
+    public static bool GetButtonUp(GameInput.Button button, GameInput.Device device, GameInput.BindingSet bindingSet) => GetBindingState(button, device, bindingSet)?.Up ?? false;
+
+
+    private static BindingState GetBindingState(GameInput.Button button, GameInput.Device device, GameInput.BindingSet bindingSet)
+    {
+        if(!GameInput.IsInitialized)
+            return null;
+
+        var path = GameInput.GetBinding(device, button, bindingSet);
+
+        if(string.IsNullOrWhiteSpace(path))
+            return null;
+
+        var key = (button, device, bindingSet);
+        var frame = Time.frameCount;
+        var beingIngored = GameInput.clearInput || GameInput.IsRebinding;
+
+        // If already has a state for this frame return it
+        if(_states.TryGetValue(key, out var state) && state.Frame == frame && !beingIngored)
+            return state;
+
+        var held = InputSystem.FindControl(path)?.IsPressed() ?? false;
+
+        if(beingIngored)
+        {
+            // Keep the held state while input is being ignored by the game
+            if(state != null)
+                state.Held = held;
+
+            return null;
+        }
+
+        // Doesn't have BindingState yet, create it
+        if(state == null)
+        {
+            _states[key] = state = new BindingState { Frame = frame, Held = held };
+        }
+        // Already has an existing BindingState, update it
+        else
+        {
+            state.Frame = frame;
+            state.Down = held && !state.Held;
+            state.Up = !held && state.Held;
+            state.Held = held;
+        }
+
+        return state;
+    }
+#endif
 }
