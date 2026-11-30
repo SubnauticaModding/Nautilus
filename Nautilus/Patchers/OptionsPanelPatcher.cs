@@ -199,7 +199,15 @@ internal class OptionsPanelPatcher
                 }
 
                 var pluginName = FindPluginNameForAssembly(assembly);
+
                 sb.AppendLine($"Added by <b><color=#FFAC09>{pluginName}</color></b>");
+
+                var clearButton = GameInput.GetDisplayText(GameInput.GetBinding(device, GameInput.Button.UIClear, GameInput.BindingSet.Primary));
+
+                sb.AppendLine(device == GameInput.Device.Keyboard 
+                    ? $"To unassign a keyboard bind, right click on it"
+                    : $"To unassign a controller bind, press {clearButton} on it");
+
                 bindings.transform.parent.Find("Caption").gameObject.AddComponent<ModBindingTooltip>().tooltip = sb.ToString();
                 sb.Clear();
             }
