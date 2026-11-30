@@ -819,15 +819,15 @@ public static class GameInputHandler
 
         var key = (button, device, bindingSet);
         var frame = Time.frameCount;
-        var beingIngored = GameInput.clearInput || GameInput.IsRebinding;
+        var beingIgnored = GameInput.clearInput || GameInput.IsRebinding;
 
         // If already has a state for this frame return it
-        if(_states.TryGetValue(key, out var state) && state.Frame == frame && !beingIngored)
+        if(_states.TryGetValue(key, out var state) && state.Frame == frame && !beingIgnored)
             return state;
 
         var held = InputSystem.FindControl(path)?.IsPressed() ?? false;
 
-        if(beingIngored)
+        if(beingIgnored)
         {
             // Keep the held state while input is being ignored by the game
             if(state != null)
