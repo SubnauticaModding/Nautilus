@@ -2,6 +2,7 @@
 using HarmonyLib;
 using Nautilus.Assets.Gadgets;
 using Nautilus.Extensions;
+using Nautilus.Handlers;
 
 namespace Nautilus.Patchers;
 
@@ -17,10 +18,10 @@ internal static class WaterParkPatcher
 
     internal static void Patch(Harmony harmony)
     {
-        LanguagePatcher.AddDefaultLanguageLine(NormalAcuOnlyKey, "Cannot drop this egg here. Must be hatched in a small alien containment unit.");
-        LanguagePatcher.AddDefaultLanguageLine(LargeAcuOnlyKey, "Cannot drop this egg here. Must be hatched in a large alien containment unit.");
-        LanguagePatcher.AddDefaultLanguageLine(LargeAcuTooSmallKey, "Cannot drop this egg here. Must be hatched in a large alien containment unit that is {0} or more floors tall.");
-        LanguagePatcher.AddDefaultLanguageLine(NormalAcuTooSmallKey, "Cannot drop this egg here. Must be hatched in an alien containment unit that is {0} or more floors tall.");
+        LanguageHandler.SetLanguageLine(NormalAcuOnlyKey, "Cannot drop this egg here. Must be hatched in a small alien containment unit.");
+        LanguageHandler.SetLanguageLine(LargeAcuOnlyKey, "Cannot drop this egg here. Must be hatched in a large alien containment unit.");
+        LanguageHandler.SetLanguageLine(LargeAcuTooSmallKey, "Cannot drop this egg here. Must be hatched in a large alien containment unit that is {0} or more floors tall.");
+        LanguageHandler.SetLanguageLine(NormalAcuTooSmallKey, "Cannot drop this egg here. Must be hatched in an alien containment unit that is {0} or more floors tall.");
         harmony.PatchAll(typeof(WaterParkPatcher));
     }
     

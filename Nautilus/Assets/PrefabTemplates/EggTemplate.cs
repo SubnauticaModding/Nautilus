@@ -197,8 +197,6 @@ public class EggTemplate : PrefabTemplate
             .WithIcon(SpriteManager.Get(info.TechType))
             .WithSizeInInventory(TechData.GetItemSize(info.TechType));
 
-        LanguagePatcher.AddDefaultLanguageLine(key, "Creature Egg");
-        LanguagePatcher.AddDefaultLanguageLine(tooltipKey, "An unidentified egg.");
         LanguagePatcher.AddLanguageLineAlias(key, VanillaUndiscoveredEggKey);
         LanguagePatcher.AddLanguageLineAlias(tooltipKey, "Tooltip_" + VanillaUndiscoveredEggKey);
         TooltipFactory.techTypeTooltipStrings.valueToString[UndiscoveredTechType] = tooltipKey;

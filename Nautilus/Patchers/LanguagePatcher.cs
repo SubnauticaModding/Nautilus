@@ -107,27 +107,12 @@ internal static class LanguagePatcher
 
     private static bool TryResolveLineAlias(Language language, string lineId, string sourceLineId, out string value)
     {
-        value = null;
-
-        if (_customLines.TryGetValue(_currentLanguage, out var currentStrings) && currentStrings.TryGetValue(lineId, out string currentValue))
+        if (_customLines.TryGetValue(_currentLanguage, out var currentStrings) && currentStrings.TryGetValue(lineId, out value))
         {
-            value = currentValue;
             return true;
         }
 
-        if (language.strings.TryGetValue(sourceLineId, out string sourceValue) && !string.IsNullOrEmpty(sourceValue))
-        {
-            value = sourceValue;
-            return true;
-        }
-
-        if (_customLines.TryGetValue(FallbackLanguage, out var fallbackStrings) && fallbackStrings.TryGetValue(lineId, out string fallbackValue))
-        {
-            value = fallbackValue;
-            return true;
-        }
-
-        return false;
+        return language.strings.TryGetValue(sourceLineId, out value);
     }
         
     private static void LoadLanguageFilePrefix(string language)
@@ -164,26 +149,8 @@ internal static class LanguagePatcher
         _customLines[language][lineId] = text;
     }
 
-    internal static void AddDefaultLanguageLine(string lineId, string text)
-    {
-        if (!_customLines.ContainsKey(FallbackLanguage))
-            _customLines[FallbackLanguage] = new();
-
-        var fallbackStrings = _customLines[FallbackLanguage];
-
-        if (!fallbackStrings.ContainsKey(lineId))
-        {
-            fallbackStrings[lineId] = text;
-        }
-    }
-
     internal static void AddLanguageLineAlias(string lineId, string sourceLineId)
     {
-        if (string.IsNullOrWhiteSpace(lineId) || string.IsNullOrWhiteSpace(sourceLineId))
-        {
-            return;
-        }
-
         _lineAliases[lineId] = sourceLineId;
     }
 
