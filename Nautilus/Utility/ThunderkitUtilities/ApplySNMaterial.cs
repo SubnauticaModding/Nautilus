@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Nautilus.Utility.ThunderkitUtilities;
 
+[AddComponentMenu("")]
+[Obsolete("ThunderkitUtilities will be removed in a future Nautilus update", true)]
 internal class ApplySNMaterial : MonoBehaviour
 {
     [Tooltip("How to apply the material")]
