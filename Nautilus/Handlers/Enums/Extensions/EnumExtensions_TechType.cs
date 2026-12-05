@@ -43,18 +43,10 @@ public static partial class EnumExtensions
             {
                 LanguageHandler.SetLanguageLine(name, displayName, language);
             }
-            else if (!Language.main.Contains(name))
-            {
-                InternalLogger.Warn($"Display name was not specified and no existing language line has been found for TechType '{name}'.");
-            }
 
             if (!string.IsNullOrEmpty(tooltip))
             {
                 LanguageHandler.SetLanguageLine("Tooltip_" + name, tooltip, language);
-            }
-            else if (!Language.main.Contains("Tooltip_" + name))
-            {
-                InternalLogger.Warn($"Tooltip was not specified and no existing language line has been found for TechType '{name}'.");
             }
         
             TooltipFactory.techTypeTooltipStrings.valueToString[techType] = "Tooltip_" + name;
