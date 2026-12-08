@@ -2,7 +2,7 @@
 using System.Collections;
 using Nautilus.Extensions;
 using Nautilus.Handlers;
-using Nautilus.Patchers;
+using Nautilus.Patchers.HandlerPatches;
 using Nautilus.Utility;
 using UnityEngine;
 using UnityEngine.AddressableAssets;

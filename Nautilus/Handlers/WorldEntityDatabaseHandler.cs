@@ -1,5 +1,5 @@
 using BepInEx.Logging;
-using Nautilus.Patchers;
+using Nautilus.Patchers.HandlerPatches;
 using Nautilus.Utility;
 using UnityEngine;
 using UWE;

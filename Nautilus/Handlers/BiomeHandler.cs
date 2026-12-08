@@ -1,5 +1,5 @@
 ﻿using Nautilus.Assets.PrefabTemplates;
-using Nautilus.Patchers;
+using Nautilus.Patchers.HandlerPatches;
 using Nautilus.Utility;
 
 namespace Nautilus.Handlers;

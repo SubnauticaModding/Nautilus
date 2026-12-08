@@ -1,10 +1,11 @@
+using Nautilus.Patchers.PdaData;
+
 namespace Nautilus.Handlers;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nautilus.Crafting;
-using Nautilus.Patchers;
 using Nautilus.Utility;
 
 /// <summary>

@@ -1,8 +1,5 @@
-using System.Collections;
-
-namespace Nautilus.Patchers;
-
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -19,16 +16,18 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UWE;
 
-internal static class LargeWorldStreamerPatcher
+namespace Nautilus.Patchers.HandlerPatches;
+
+internal static class CoordinatedSpawnsPatcher
 {
     internal static void Patch(Harmony harmony)
     {
         MethodInfo initializeOrig = AccessTools.Method(typeof(LargeWorldStreamer), nameof(LargeWorldStreamer.Initialize));
-        HarmonyMethod initPostfix = new(AccessTools.Method(typeof(LargeWorldStreamerPatcher), nameof(InitializePostfix)));
+        HarmonyMethod initPostfix = new(AccessTools.Method(typeof(CoordinatedSpawnsPatcher), nameof(InitializePostfix)));
         harmony.Patch(initializeOrig, postfix: initPostfix);
 
         MethodInfo onBatchFullyLoadedOrig = AccessTools.Method(typeof(LargeWorldStreamer), nameof(LargeWorldStreamer.OnBatchFullyLoaded));
-        HarmonyMethod onBatchFullyLoadedPostfix = new(AccessTools.Method(typeof(LargeWorldStreamerPatcher), nameof(OnBatchFullyLoadedPostfix)));
+        HarmonyMethod onBatchFullyLoadedPostfix = new(AccessTools.Method(typeof(CoordinatedSpawnsPatcher), nameof(OnBatchFullyLoadedPostfix)));
         harmony.Patch(onBatchFullyLoadedOrig, postfix: onBatchFullyLoadedPostfix);
     }
     
