@@ -6,6 +6,7 @@ using FMOD;
 using FMOD.Studio;
 using FMODUnity;
 using Nautilus.FMod;
+using Nautilus.FMod.Interfaces;
 using Nautilus.Patchers;
 using UnityEngine;
 
@@ -198,8 +199,14 @@ public static partial class AudioUtils
             InternalLogger.Error($"Custom FMOD Multi Sound not found for id = {fmodAsset.id} | Returning 0 for duration");
             return 0;
         }
+
+        if (asset is not IFModMultiSound multiSound)
+        {
+            InternalLogger.Error($"FMOD Sound found for \"{fmodAsset.id}\", but it is not a multi sound! | Returning 0 for duration");
+            return 0;
+        }
         
-        var sound = asset.GetSoundClips()[soundIndex];
+        var sound = multiSound.GetSoundClips()[soundIndex];
         sound.getLength(out uint length, timeUnit);
         return length;
     }
