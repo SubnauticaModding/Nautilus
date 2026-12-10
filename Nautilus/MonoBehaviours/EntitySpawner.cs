@@ -1,4 +1,5 @@
 using System.Linq;
+using Nautilus.Patchers.HandlerPatches;
 
 namespace Nautilus.MonoBehaviours;
 
@@ -94,7 +95,7 @@ internal class EntitySpawner : MonoBehaviour
 
                 LargeWorldEntity.Register(obj);
 
-                LargeWorldStreamerPatcher.SavedSpawnInfos.Add(spawnInfo);
+                CoordinatedSpawnsPatcher.SavedSpawnInfos.Add(spawnInfo);
                 InternalLogger.Debug($"spawned {stringToLog}.");
             }
         }

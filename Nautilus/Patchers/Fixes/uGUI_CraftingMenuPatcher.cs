@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace Nautilus.Patchers;
+namespace Nautilus.Patchers.Fixes;
 internal class uGUI_CraftingMenuPatcher
 {
     internal static void Patch(Harmony harmony)

@@ -12,7 +12,7 @@ using Nautilus.Utility;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Nautilus.Patchers;
+namespace Nautilus.Patchers.HandlerPatches;
 
 internal static class MainMenuPatcher
 {

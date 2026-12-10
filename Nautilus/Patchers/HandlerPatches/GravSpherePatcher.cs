@@ -2,7 +2,7 @@
 using Nautilus.Handlers;
 using UnityEngine;
 
-namespace Nautilus.Patchers;
+namespace Nautilus.Patchers.HandlerPatches;
 
 internal static class GravSpherePatcher
 {
