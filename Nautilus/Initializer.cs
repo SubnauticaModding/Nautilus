@@ -8,9 +8,6 @@ using Nautilus.Utility;
 using Nautilus.Utility.ModMessages;
 using UnityEngine;
 using UnityEngine.U2D;
-#if BELOWZERO
-using UnityEngine.U2D;
-#endif
 
 namespace Nautilus;
 
@@ -67,7 +64,7 @@ public class Initializer : BaseUnityPlugin
         OptionsPanelPatcher.Patch(_harmony);
         ItemsContainerPatcher.Patch(_harmony);
         PDALogPatcher.Patch(_harmony);
-        PDAPatcher.Patch(_harmony);
+        PDAScannerPatcher.Patch(_harmony);
         PDAEncyclopediaPatcher.Patch(_harmony);
         ItemActionPatcher.Patch(_harmony);
         LootDistributionPatcher.Patch(_harmony);
@@ -91,6 +88,7 @@ public class Initializer : BaseUnityPlugin
         MainMenuPatcher.Patch(_harmony, Config);
         WaitScreenPatcher.Patch(_harmony);
         uGUI_CraftingMenuPatcher.Patch(_harmony);
+        GravSpherePatcher.Patch(_harmony);
 #if SUBNAUTICA
         GameInputPatcher.Patch(_harmony);
 #endif

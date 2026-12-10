@@ -47,11 +47,12 @@ public static partial class EnumExtensions
             var fullName = $"Option{buttonName}";
             var descFullName = $"OptionDesc_{buttonName}";
             GameInputPatcher.CustomButtons[button] = new InputAction(buttonName, actionType);
+            SetBindable(builder);
             if (!string.IsNullOrEmpty(displayName))
             {
                 LanguageHandler.SetLanguageLine(fullName, displayName, language);
             }
-            else if (string.IsNullOrEmpty(Language.main.Get(fullName)))
+            else if (!Language.main.Contains(fullName))
             {
                 InternalLogger.Warn($"Display name for Button '{buttonName}' is not specified and no language key has been found. Setting display name to 'Option{buttonName}'.");
             }
@@ -60,7 +61,7 @@ public static partial class EnumExtensions
             {
                 LanguageHandler.SetLanguageLine(descFullName, tooltip, language);
             }
-            else if (string.IsNullOrEmpty(Language.main.Get(descFullName)))
+            else if (!Language.main.Contains(descFullName))
             {
                 InternalLogger.Debug($"Tooltip was not specified and no existing language line has been found for Button '{buttonName}'.");
             }
@@ -75,7 +76,8 @@ public static partial class EnumExtensions
         /// <param name="bindingSet">Whether this is the primary binding or the secondary binding.</param>
         /// <param name="bindingPath">The binding path to bind this button to.</param>
         /// <returns>A reference to this instance after the operation has completed.</returns>
-        /// <remarks>By default, the binding will be bindable in the Mod Input tab. If you wish to make the button unbindable, consider using <see cref="SetUnbindable"/>.</remarks>
+        /// <remarks>By default, the binding will be bindable in the Mod Input tab. If you wish to make the button unbindable,
+        /// consider using <see cref="EnumExtensions.SetUnbindable(EnumBuilder{Button})">SetUnbindable</see>.</remarks>
         /// <seealso href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.2/api/UnityEngine.InputSystem.InputControlPath.html"/>
         public EnumBuilder<Button> WithBinding(GameInput.Device device,
             GameInput.BindingSet bindingSet, string bindingPath)
@@ -83,7 +85,6 @@ public static partial class EnumExtensions
             Button button = builder;
             GameInputPatcher.Bindings.GetOrAddNew(button).Add(new(device, bindingSet, bindingPath));
             SetBindingDefinition(button, device, bindingSet, bindingPath);
-            SetBindable(builder, device);
         
             return builder;
         }
@@ -95,7 +96,8 @@ public static partial class EnumExtensions
         /// <param name="primaryBindingPath">The binding path to bind the primary hotkey of this button.</param>
         /// <param name="secondaryBindingPath">The binding path to bind the secondary hotkey of this button. If null or empty, the button will have an empty secondary binding.</param>
         /// <returns>A reference to this instance after the operation has completed.</returns>
-        /// <remarks>By default, the binding will be bindable in the Mod Input tab. If you wish to make the button unbindable, consider using <see cref="SetUnbindable"/>.</remarks>
+        /// <remarks>By default, the binding will be bindable in the Mod Input tab. If you wish to make the button unbindable,
+        /// consider using <see cref="EnumExtensions.SetUnbindable(EnumBuilder{Button})">SetUnbindable</see>.</remarks>
         /// <seealso href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.2/api/UnityEngine.InputSystem.InputControlPath.html"/>
         public EnumBuilder<Button> WithBinding(GameInput.Device device,
             string primaryBindingPath, string secondaryBindingPath = null)
@@ -116,8 +118,6 @@ public static partial class EnumExtensions
                 GameInputPatcher.Bindings.GetOrAddNew(button).Add(new(device,  GameInput.BindingSet.Secondary, secondaryBindingPath));
                 SetBindingDefinition(button, device, GameInput.BindingSet.Secondary, secondaryBindingPath);
             }
-
-            SetBindable(builder, device);
         
             return builder;
         }
@@ -128,7 +128,8 @@ public static partial class EnumExtensions
         /// <param name="primaryBindingPath">The binding path to bind the primary hotkey of this button.</param>
         /// <param name="secondaryBindingPath">The binding path to bind the secondary hotkey of this button. If null or empty, the button will have an empty secondary binding.</param>
         /// <returns>A reference to this instance after the operation has completed.</returns>
-        /// <remarks>By default, the binding will be bindable in the Mod Input tab. If you wish to make the button unbindable, consider using <see cref="SetUnbindable"/>.</remarks>
+        /// <remarks>By default, the binding will be bindable in the Mod Input tab. If you wish to make the button unbindable,
+        /// consider using <see cref="EnumExtensions.SetUnbindable(EnumBuilder{Button})">SetUnbindable</see>.</remarks>
         /// <seealso href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.2/api/UnityEngine.InputSystem.InputControlPath.html"/>
         public EnumBuilder<Button> WithKeyboardBinding(string primaryBindingPath, string secondaryBindingPath = null)
         {
@@ -141,7 +142,8 @@ public static partial class EnumExtensions
         /// <param name="primaryBindingPath">The binding path to bind the primary hotkey of this button.</param>
         /// <param name="secondaryBindingPath">The binding path to bind the secondary hotkey of this button. If null or empty, the button will have an empty secondary binding.</param>
         /// <returns>A reference to this instance after the operation has completed.</returns>
-        /// <remarks>By default, the binding will be bindable in the Mod Input tab. If you wish to make the button unbindable, consider using <see cref="SetUnbindable"/>.</remarks>
+        /// <remarks>By default, the binding will be bindable in the Mod Input tab. If you wish to make the button unbindable,
+        /// consider using <see cref="EnumExtensions.SetUnbindable(EnumBuilder{Button})">SetUnbindable</see>.</remarks>
         /// <seealso href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.2/api/UnityEngine.InputSystem.InputControlPath.html"/>
         public EnumBuilder<Button> WithControllerBinding(string primaryBindingPath, string secondaryBindingPath = null)
         {

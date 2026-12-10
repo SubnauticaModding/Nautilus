@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
 using TMPro;
 
 namespace Nautilus.Utility.ThunderkitUtilities;
 
+[AddComponentMenu("")]
+[Obsolete("ThunderkitUtilities will be removed in a future Nautilus update", true)]
 internal class ApplySNFont : MonoBehaviour
 {
     [Tooltip("How to apply the font")]
