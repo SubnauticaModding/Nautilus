@@ -13,7 +13,7 @@ using Random = UnityEngine.Random;
 /// <summary>
 /// This class is used to register FMOD events with multiple sounds in one event.
 /// </summary>
-public class FModMultiSounds : IFModSound
+public class FModMultiSounds : IFModMultiSound
 {
     /// <summary>
     /// Makes the sounds play in a randomized order. when <c>false</c>, sounds will play subsequently.
@@ -97,4 +97,10 @@ public class FModMultiSounds : IFModSound
         InternalLogger.Error("MultiSounds must have some sounds.");
         return false;
     }
+
+    /// <summary>
+    /// Retrieves all sound clips this asset could play
+    /// </summary>
+    /// <returns>The asset's sound clips</returns>
+    public Sound[] GetSoundClips() => _sounds;
 }
