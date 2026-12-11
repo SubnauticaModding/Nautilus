@@ -149,10 +149,10 @@ public static partial class AudioUtils
     /// Retrieves the length of an FMOD asset audio clip with respect to the given <see cref="TIMEUNIT"/> (default is milliseconds).
     /// </summary>
     /// <param name="asset">The FMOD asset to retrieve the length of</param>
-    /// <param name="timeUnit">The time unit to retrieve the duration in. Milliseconds (MS) is the most common</param>
-    /// <param name="channelIndex">The index to the channel of the asset you want to access. Only applicable to non-modded sounds, and can be left at 0 most of the time.</param>
+    /// <param name="timeUnit">The time unit to retrieve the duration in. Milliseconds (MS) is the most common.
+    /// Milliseconds are always returned when this asset is not a custom sound.</param>
     /// <returns>The duration of the given FMOD asset</returns>
-    public static uint GetFmodAssetDuration(FMODAsset asset, TIMEUNIT timeUnit = TIMEUNIT.MS, int channelIndex = 0)
+    public static uint GetFmodAssetDuration(FMODAsset asset, TIMEUNIT timeUnit = TIMEUNIT.MS)
     {
         uint length;
         RESULT result;
@@ -173,10 +173,9 @@ public static partial class AudioUtils
         else
         {
             // Not a custom sound
-            FMODUWE.GetEvent(asset).getChannelGroup(out var group);
-            group.getChannel(channelIndex, out var channel);
-            channel.getCurrentSound(out var vanillaSound);
-            result = vanillaSound.getLength(out length, timeUnit);
+            FMODUWE.GetEventDescription(asset.path, out var eventDescription);
+            result = eventDescription.getLength(out int sLength);
+            length = (uint) sLength;
         }
         
         if (result == RESULT.OK) return length;
