@@ -123,8 +123,7 @@ internal class OptionsMenuBuilder<T> : ModOptions where T : ConfigFile, new()
                 string labelLanguageId = modOptionMetadata.ModOptionAttribute.LabelLanguageId;
                 if(Language.main.TryGet(labelLanguageId, out _))
                 {
-                    // Widgets use the label as their TranslationLiveUpdate key, so pass the id to enable live updates
-                    // when the game language changes.
+                    // widgets use the label as their TranslationLiveUpdate key, so pass the id for live updates
                     label = labelLanguageId;
                 }
 

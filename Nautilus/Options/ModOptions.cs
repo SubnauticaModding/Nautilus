@@ -297,7 +297,7 @@ public abstract class OptionItem {
                 return;
             }
 
-            // Fixed width, so every row's input lines up; text longer than this wraps instead of widening the caption.
+            // fixed width, so long text wraps instead of widening the caption
             float width = minWidth != 0f ? minWidth : (isMainMenu ? minCaptionWidth_MainMenu : minCaptionWidth_GameMenu);
             LayoutElement layout = caption.AddComponent<LayoutElement>();
             layout.minWidth = width;
@@ -313,8 +313,7 @@ public abstract class OptionItem {
             TextMeshProUGUI text = caption.GetComponent<TextMeshProUGUI>();
             if (text)
             {
-                // Auto-sizing shrinks the font to fit the row instead of wrapping. Turning it off keeps the already-shrunk
-                // size, so restore its full size too (fontSizeMax means nothing when auto-sizing was off).
+                // auto-sizing shrinks the text instead of wrapping it
                 if (text.enableAutoSizing)
                 {
                     text.enableAutoSizing = false;
@@ -323,7 +322,6 @@ public abstract class OptionItem {
                 text.enableWordWrapping = true;
                 text.overflowMode = TextOverflowModes.Overflow;
 
-                // Stays on the row after the adjuster is destroyed, so the row follows the caption when the language changes.
                 gameObject.EnsureComponent<CaptionRowFitter>().Initialize(text);
             }
         }
@@ -331,17 +329,16 @@ public abstract class OptionItem {
 }
 
 /// <summary>
-/// Keeps an options row tall enough for its caption, growing it when the caption wraps onto more lines and shrinking it
-/// back when the text gets shorter, such as after a language change.
+/// Resizes an options row to fit its caption when the caption wraps onto more lines.
 /// </summary>
 internal class CaptionRowFitter : MonoBehaviour
 {
-    private const int LayoutDelayFrames = 2; // ContentSizeFitter needs a frame or two to resize the caption
+    private const int LayoutDelayFrames = 2; // ContentSizeFitter needs a frame or two
 
     private TextMeshProUGUI _text;
     private RectTransform _row;
     private LayoutElement _rowLayout;
-    private float _baseHeight = -1f; // read at the first fit, once the row has been laid out
+    private float _baseHeight = -1f; // read at the first fit, after layout
     private float _baseMinHeight;
     private string _lastText;
     private int _framesUntilFit;

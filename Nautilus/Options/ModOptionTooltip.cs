@@ -5,8 +5,7 @@ namespace Nautilus.Options;
 
 internal class ModOptionTooltip : MonoBehaviour, ITooltip
 {
-    /// <summary>A language key or plain text. It is translated each time the tooltip is shown, so it follows language
-    /// changes; plain text passes through <see cref="Language.Get(string)"/> unchanged.</summary>
+    /// <summary> A language key or plain text, translated when the tooltip is shown </summary>
     public string Tooltip;
 
     void Awake()
