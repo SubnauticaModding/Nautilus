@@ -314,9 +314,12 @@ public abstract class OptionItem {
             if (text)
             {
                 // Auto-sizing shrinks the font to fit the row instead of wrapping. Turning it off keeps the already-shrunk
-                // size, so restore the full size too.
-                text.enableAutoSizing = false;
-                text.fontSize = text.fontSizeMax;
+                // size, so restore its full size too (fontSizeMax means nothing when auto-sizing was off).
+                if (text.enableAutoSizing)
+                {
+                    text.enableAutoSizing = false;
+                    text.fontSize = text.fontSizeMax;
+                }
                 text.enableWordWrapping = true;
                 text.overflowMode = TextOverflowModes.Overflow;
 
@@ -338,7 +341,7 @@ internal class CaptionRowFitter : MonoBehaviour
     private TextMeshProUGUI _text;
     private RectTransform _row;
     private LayoutElement _rowLayout;
-    private float _baseHeight;
+    private float _baseHeight = -1f; // read at the first fit, once the row has been laid out
     private float _baseMinHeight;
     private string _lastText;
     private int _framesUntilFit;
@@ -348,8 +351,6 @@ internal class CaptionRowFitter : MonoBehaviour
         _text = text;
         _row = (RectTransform)transform;
         _rowLayout = gameObject.EnsureComponent<LayoutElement>();
-        _baseHeight = _row.rect.height;
-        _baseMinHeight = _rowLayout.minHeight;
     }
 
     private void LateUpdate()
@@ -367,6 +368,12 @@ internal class CaptionRowFitter : MonoBehaviour
 
         if (_framesUntilFit > 0 && --_framesUntilFit == 0)
         {
+            if (_baseHeight < 0f)
+            {
+                _baseHeight = _row.rect.height;
+                _baseMinHeight = _rowLayout.minHeight;
+            }
+
             float height = Mathf.Max(_baseHeight, LayoutUtility.GetPreferredHeight(_text.rectTransform));
             _rowLayout.minHeight = height > _baseHeight ? height : _baseMinHeight;
             _row.sizeDelta = new Vector2(_row.sizeDelta.x, height);
