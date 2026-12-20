@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BepInEx.Logging;
 using Nautilus.Utility;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -281,7 +282,7 @@ public abstract class OptionItem {
             isMainMenu = gameObject.GetComponentInParent<uGUI_MainMenu>() != null;
         }
 
-        // we add ContentSizeFitter component to text label so it will change width in its Update() based on text
+        // The caption gets a fixed width and wraps long text; CaptionRowFitter grows the row to fit the extra lines.
         /// <summary>
         /// Creates and adds a caption to this GameObject
         /// </summary>
@@ -297,12 +298,82 @@ public abstract class OptionItem {
                 return;
             }
 
-            caption.AddComponent<LayoutElement>().minWidth = minWidth != 0f ? minWidth : (isMainMenu ? minCaptionWidth_MainMenu : minCaptionWidth_GameMenu);
-            caption.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize; // for autosizing captions
+            // Fixed width, so every row's input lines up; text longer than this wraps instead of widening the caption.
+            float width = minWidth != 0f ? minWidth : (isMainMenu ? minCaptionWidth_MainMenu : minCaptionWidth_GameMenu);
+            LayoutElement layout = caption.AddComponent<LayoutElement>();
+            layout.minWidth = width;
+            layout.preferredWidth = width;
+            ContentSizeFitter fitter = caption.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            TextMeshProUGUI text = caption.GetComponent<TextMeshProUGUI>();
+            if (text)
+            {
+                // Auto-sizing shrinks the font to fit the row instead of wrapping. Turning it off keeps the already-shrunk
+                // size, so restore the full size too.
+                text.enableAutoSizing = false;
+                text.fontSize = text.fontSizeMax;
+                text.enableWordWrapping = true;
+                text.overflowMode = TextOverflowModes.Overflow;
+            }
 
             RectTransform transform = caption.GetComponent<RectTransform>();
             transform.pivot = SetVec2x(transform.pivot, 0f);
             transform.anchoredPosition = SetVec2x(transform.anchoredPosition, 0f);
+
+            if (text)
+            {
+                // Stays on the row after the adjuster is destroyed, so the row follows the caption when the language changes.
+                gameObject.EnsureComponent<CaptionRowFitter>().Initialize(text);
+            }
+        }
+    }
+}
+
+/// <summary>
+/// Keeps an options row tall enough for its caption, growing it when the caption wraps onto more lines and shrinking it
+/// back when the text gets shorter, such as after a language change.
+/// </summary>
+internal class CaptionRowFitter : MonoBehaviour
+{
+    private const int LayoutDelayFrames = 2; // ContentSizeFitter needs a frame or two to resize the caption
+
+    private TextMeshProUGUI _text;
+    private RectTransform _row;
+    private LayoutElement _rowLayout;
+    private float _baseHeight;
+    private float _baseMinHeight;
+    private string _lastText;
+    private int _framesUntilFit;
+
+    public void Initialize(TextMeshProUGUI text)
+    {
+        _text = text;
+        _row = (RectTransform)transform;
+        _rowLayout = gameObject.EnsureComponent<LayoutElement>();
+        _baseHeight = _row.rect.height;
+        _baseMinHeight = _rowLayout.minHeight;
+    }
+
+    private void LateUpdate()
+    {
+        if (!_text)
+        {
+            return;
+        }
+
+        if (_text.text != _lastText)
+        {
+            _lastText = _text.text;
+            _framesUntilFit = LayoutDelayFrames;
+        }
+
+        if (_framesUntilFit > 0 && --_framesUntilFit == 0)
+        {
+            float height = Mathf.Max(_baseHeight, LayoutUtility.GetPreferredHeight(_text.rectTransform));
+            _rowLayout.minHeight = height > _baseHeight ? height : _baseMinHeight;
+            _row.sizeDelta = new Vector2(_row.sizeDelta.x, height);
         }
     }
 }

@@ -524,11 +524,9 @@ internal class ConfigFileMetadata<T> where T : ConfigFile, new()
     {
         if (TryGetMetadata(e.Id, out ModOptionAttributeMetadata<T> modOptionMetadata))
         {
-            string tooltip = Language.main.TryGet(modOptionMetadata.ModOptionAttribute.TooltipLanguageId, out string languageTooltip) switch
-            {
-                true => languageTooltip,
-                false => modOptionMetadata.ModOptionAttribute.Tooltip
-            };
+            // Pass the language id itself, like the label, so the tooltip is translated when shown and follows language changes.
+            string tooltipLanguageId = modOptionMetadata.ModOptionAttribute.TooltipLanguageId;
+            string tooltip = Language.main.TryGet(tooltipLanguageId, out _) ? tooltipLanguageId : modOptionMetadata.ModOptionAttribute.Tooltip;
 
             // Create a tooltip if specified
             if (tooltip is not null)
