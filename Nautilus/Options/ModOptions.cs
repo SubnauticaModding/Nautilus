@@ -282,7 +282,6 @@ public abstract class OptionItem {
             isMainMenu = gameObject.GetComponentInParent<uGUI_MainMenu>() != null;
         }
 
-        // The caption gets a fixed width and wraps long text; CaptionRowFitter grows the row to fit the extra lines.
         /// <summary>
         /// Creates and adds a caption to this GameObject
         /// </summary>
@@ -307,6 +306,10 @@ public abstract class OptionItem {
             fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
+            RectTransform transform = caption.GetComponent<RectTransform>();
+            transform.pivot = SetVec2x(transform.pivot, 0f);
+            transform.anchoredPosition = SetVec2x(transform.anchoredPosition, 0f);
+
             TextMeshProUGUI text = caption.GetComponent<TextMeshProUGUI>();
             if (text)
             {
@@ -316,14 +319,7 @@ public abstract class OptionItem {
                 text.fontSize = text.fontSizeMax;
                 text.enableWordWrapping = true;
                 text.overflowMode = TextOverflowModes.Overflow;
-            }
 
-            RectTransform transform = caption.GetComponent<RectTransform>();
-            transform.pivot = SetVec2x(transform.pivot, 0f);
-            transform.anchoredPosition = SetVec2x(transform.anchoredPosition, 0f);
-
-            if (text)
-            {
                 // Stays on the row after the adjuster is destroyed, so the row follows the caption when the language changes.
                 gameObject.EnsureComponent<CaptionRowFitter>().Initialize(text);
             }
