@@ -113,7 +113,7 @@ public class ModKeybindOption : ModOption<KeyCode, KeybindChangedEventArgs>
         binding.bindCallback = new Action<GameInput.Device, GameInput.Button, GameInput.BindingSet, string>((_, _1, _2, s) =>
         {
             var keyCode = StringToKeyCode(s);
-            binding.value = uGUI.GetDisplayTextForBinding(GameInput.GetInputName(binding.value));
+            binding.value = s; // the input name; RefreshValue shows it as text or a glyph
             OnChange(Id, keyCode);
             parentOptions.OnChange<KeyCode, KeybindChangedEventArgs>(Id, StringToKeyCode(s));
             binding.RefreshValue();

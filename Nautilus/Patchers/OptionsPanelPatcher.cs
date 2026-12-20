@@ -60,7 +60,8 @@ internal class OptionsPanelPatcher
             return true;
         }
         
-        __instance.currentText.text = (__instance.active || __instance.value == null) ? "" : __instance.value;
+        // show the glyph for mouse and controller buttons, as the game does
+        __instance.currentText.text = (__instance.active || __instance.value == null) ? "" : uGUI.GetDisplayTextForBinding(GameInput.GetInputName(__instance.value));
         __instance.UpdateState();
         return false;
     }
