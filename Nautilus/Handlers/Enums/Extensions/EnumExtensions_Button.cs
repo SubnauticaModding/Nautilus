@@ -83,6 +83,7 @@ public static partial class EnumExtensions
             GameInput.BindingSet bindingSet, string bindingPath)
         {
             Button button = builder;
+            bindingPath = GameInputPatcher.IsNone(bindingPath) ? "" : bindingPath;
             GameInputPatcher.Bindings.GetOrAddNew(button).Add(new(device, bindingSet, bindingPath));
             SetBindingDefinition(button, device, bindingSet, bindingPath);
         
@@ -103,17 +104,20 @@ public static partial class EnumExtensions
             string primaryBindingPath, string secondaryBindingPath = null)
         {
             Button button = builder;
+            bool unbound = GameInputPatcher.IsNone(primaryBindingPath);
         
-            if (string.IsNullOrWhiteSpace(primaryBindingPath))
+            if (!unbound && string.IsNullOrWhiteSpace(primaryBindingPath))
             {
                 InternalLogger.Error($"Primary binding path cannot be empty for button: '{button.AsString()}'");
                 return builder;
             }
+
+            primaryBindingPath = unbound ? "" : primaryBindingPath;
         
             GameInputPatcher.Bindings.GetOrAddNew(button).Add(new(device, GameInput.BindingSet.Primary, primaryBindingPath));
             SetBindingDefinition(button, device, GameInput.BindingSet.Primary, primaryBindingPath);
 
-            if (!string.IsNullOrWhiteSpace(secondaryBindingPath))
+            if (!string.IsNullOrWhiteSpace(secondaryBindingPath) && !GameInputPatcher.IsNone(secondaryBindingPath))
             {
                 GameInputPatcher.Bindings.GetOrAddNew(button).Add(new(device,  GameInput.BindingSet.Secondary, secondaryBindingPath));
                 SetBindingDefinition(button, device, GameInput.BindingSet.Secondary, secondaryBindingPath);

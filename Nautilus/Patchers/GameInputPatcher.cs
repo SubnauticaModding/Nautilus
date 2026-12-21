@@ -87,6 +87,42 @@ internal static class GameInputPatcher
         }
     }
 
+    /// <summary> Whether a binding path is "None", which mods passed for an unbound button </summary>
+    public static bool IsNone(string path)
+    {
+        return string.Equals(path?.Trim(), "None", StringComparison.OrdinalIgnoreCase);
+    }
+
+    // a "None" saved by an older mod is cleared on load, so it shows blank and saves empty
+    [HarmonyPatch(nameof(GameInputSystem.SerializeSettings))]
+    [HarmonyPostfix]
+    private static void SerializeSettingsPostfix(GameSettings.ISerializer serializer)
+    {
+        if (!serializer.IsReading())
+        {
+            return;
+        }
+
+        foreach (GameInput.Button button in CustomButtons.Keys)
+        {
+            foreach (GameInput.Device device in GameInput.AllDevices)
+            {
+                if (!GameInput.IsBindable(device, button))
+                {
+                    continue; // as the game does
+                }
+
+                foreach (GameInput.BindingSet bindingSet in GameInput.AllBindingSets)
+                {
+                    if (IsNone(GameInput.GetBinding(device, button, bindingSet)))
+                    {
+                        GameInput.SetBinding(device, button, bindingSet, "");
+                    }
+                }
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(GameInput))]
     [HarmonyPatch(nameof(GameInput.IsBindable))]
     [HarmonyPostfix]

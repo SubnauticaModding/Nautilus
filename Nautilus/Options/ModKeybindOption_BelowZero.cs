@@ -105,17 +105,19 @@ public class ModKeybindOption : ModOption<KeyCode, KeybindChangedEventArgs>
 #if SUBNAUTICA
         binding.binding = GameInput.GetDisplayText(Value.KeyCodeToString());
 #else
-        binding.value = GameInput.GetKeyCodeAsInputName(Value);
+        // unbound: blank, like the game's unbound rows
+        binding.value = Value == KeyCode.None ? null : GameInput.GetKeyCodeAsInputName(Value);
 #endif
         binding.gameObject.EnsureComponent<ModBindingTag>();
         binding.bindingSet = GameInput.BindingSet.Primary;
 #if BELOWZERO
         binding.bindCallback = new Action<GameInput.Device, GameInput.Button, GameInput.BindingSet, string>((_, _1, _2, s) =>
         {
+            // s is null when the player clears the binding
             var keyCode = StringToKeyCode(s);
-            binding.value = s; // the input name; RefreshValue shows it as text or a glyph
+            binding.value = string.IsNullOrEmpty(s) ? null : s; // RefreshValue shows it as text or a glyph
             OnChange(Id, keyCode);
-            parentOptions.OnChange<KeyCode, KeybindChangedEventArgs>(Id, StringToKeyCode(s));
+            parentOptions.OnChange<KeyCode, KeybindChangedEventArgs>(Id, keyCode);
             binding.RefreshValue();
         });
 #endif
@@ -127,6 +129,9 @@ public class ModKeybindOption : ModOption<KeyCode, KeybindChangedEventArgs>
     {
         switch (s)
         {
+            case null:
+            case "":
+                return KeyCode.None;
             case "0":
                 return KeyCode.Alpha0;
             case "1":
