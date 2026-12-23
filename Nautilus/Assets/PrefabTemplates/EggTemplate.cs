@@ -86,6 +86,16 @@ public class EggTemplate : PrefabTemplate
     }
     
     /// <summary>
+    /// Creates a <see cref="EggTemplate"/> instance and assigns an asynchronous callback to get the base model.
+    /// </summary>
+    /// <param name="info">The prefab info to base this template off of.</param>
+    /// <param name="modelCallback">The callback that is called to retrieve the model when it is required.</param>
+    public EggTemplate(PrefabInfo info, Func<TaskResult<GameObject>, IEnumerator> modelCallback) : base(info)
+    {
+        _modelFactory = modelCallback;
+    }
+    
+    /// <summary>
     /// Creates a <see cref="EggTemplate"/> instance and sets a tech type as the base model.
     /// </summary>
     /// <param name="info">The prefab info to base this template off of.</param>
