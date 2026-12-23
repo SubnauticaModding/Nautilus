@@ -61,6 +61,11 @@ public class EggTemplate : PrefabTemplate
     public Func<GameObject, IEnumerator> ModifyPrefabAsync { get; set; }
     
     /// <summary>
+    /// Callback that, if set, allows for a custom process of applying materials instead of the default call to <see cref="MaterialUtils.ApplySNShaders"/>.
+    /// </summary>
+    public Action<GameObject> MaterialConversion { get; set; }
+    
+    /// <summary>
     /// Creates a <see cref="EggTemplate"/> instance and sets the specified asset bundle prefab as the base model.
     /// </summary>
     /// <param name="info">The prefab info to base this template off of.</param>
@@ -78,6 +83,16 @@ public class EggTemplate : PrefabTemplate
     public EggTemplate(PrefabInfo info, GameObject model) : base(info)
     {
         _modelFactory = obj => SyncPrefab(obj, model);
+    }
+    
+    /// <summary>
+    /// Creates a <see cref="EggTemplate"/> instance and assigns an asynchronous callback to get the base model.
+    /// </summary>
+    /// <param name="info">The prefab info to base this template off of.</param>
+    /// <param name="modelCallback">The callback that is called to retrieve the model when it is required.</param>
+    public EggTemplate(PrefabInfo info, Func<TaskResult<GameObject>, IEnumerator> modelCallback) : base(info)
+    {
+        _modelFactory = modelCallback;
     }
     
     /// <summary>
@@ -206,6 +221,19 @@ public class EggTemplate : PrefabTemplate
 
         return this;
     }
+
+    /// <summary>
+    /// Sets a callback to define how the materials of this egg are converted to use Subnautica shaders at runtime.
+    /// </summary>
+    /// <param name="materialConversionAction">Callback that is called when the prefab is constructed.</param>
+    /// <remarks>Setting a custom material conversion replaces the default call to <see cref="MaterialUtils.ApplySNShaders"/>.</remarks>
+    /// <returns></returns>
+    public EggTemplate WithMaterialConversion(Action<GameObject> materialConversionAction)
+    {
+        MaterialConversion = materialConversionAction;
+        
+        return this;
+    }
     
     /// <summary>
     /// Gets the appropriate egg prefab.
@@ -285,9 +313,17 @@ public class EggTemplate : PrefabTemplate
             creatureEgg.overrideEggType = UndiscoveredTechType;
 
         obj.EnsureComponent<WaterParkItem>();
-        
-        MaterialUtils.ApplySNShaders(obj);
-        
+
+        if (MaterialConversion != null)
+        {
+            MaterialConversion.Invoke(obj);
+        }
+        else
+        {
+            MaterialUtils.ApplySNShaders(obj);
+        }
+
+
         ModifyPrefab?.Invoke(obj);
         if (ModifyPrefabAsync is { })
         {
