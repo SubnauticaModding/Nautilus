@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using BepInEx;
-using Nautilus.Patchers;
+using Nautilus.Patchers.HandlerPatches;
 
 namespace Nautilus.Handlers.TitleScreen;
 
