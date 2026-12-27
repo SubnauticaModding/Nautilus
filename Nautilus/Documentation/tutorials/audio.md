@@ -110,8 +110,8 @@ is especially important for the distinction between directional (3D) and non-dir
   `MODE._3D | MODE.ACCURATETIME | MODE._3D_LINEARSQUAREROLLOFF`
 - For common 2D sounds: [AudioUtils.StandardSoundModes_2D](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_2D):
   `MODE._2D | MODE.ACCURATETIME`
-- For streamed 2D sounds (e.g. music or ambience): [AudioUtils.StandardSoundModes_Stream](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_Stream):
-  `MODE._2D | MODE.ACCURATETIME | MODE.CREATESTREAM`
+- For streamed 2D sounds: [AudioUtils.StandardSoundModes_Stream](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_Stream):
+  `MODE._2D | MODE.ACCURATETIME | MODE.CREATESTREAM` (e.g. music or ambience)
 
 ## The FModSoundBuilder
 
