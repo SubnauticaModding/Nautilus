@@ -1,9 +1,12 @@
+using System;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Nautilus.Utility.ThunderkitUtilities;
 
+[AddComponentMenu("")]
+[Obsolete("ThunderkitUtilities will be removed in a future Nautilus update", true)]
 internal class ApplySNLayer : MonoBehaviour
 {
     [Tooltip("The name of the layer you want to apply")]

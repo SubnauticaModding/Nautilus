@@ -9,6 +9,8 @@ namespace Nautilus.Utility.ThunderkitUtilities;
 /// A MonoBehaviour component designed for Thunderkit which allows for user-friendly modification of material properties
 /// on models within modded prefabs, directly from the Unity Editor. Can act either standalone or as a part of custom systems.
 /// </summary>
+[AddComponentMenu("")]
+[Obsolete("ThunderkitUtilities will be removed in a future Nautilus update", true)]
 public class ApplyMaterialModification : MonoBehaviour
 {
     /// <summary>

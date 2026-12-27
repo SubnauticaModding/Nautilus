@@ -199,7 +199,13 @@ internal class OptionsPanelPatcher
                 }
 
                 var pluginName = FindPluginNameForAssembly(assembly);
+
                 sb.AppendLine($"Added by <b><color=#FFAC09>{pluginName}</color></b>");
+
+                sb.AppendLine(device == GameInput.Device.Keyboard 
+                    ? $"To unassign a keyboard bind, right click ({GameInput.GetDisplayText("<Mouse>/rightButton")}) on it."
+                    : $"To unassign a controller bind, press ({GameInput.GetDisplayText("<Gamepad>/buttonWest")}) on it.");
+
                 bindings.transform.parent.Find("Caption").gameObject.AddComponent<ModBindingTooltip>().tooltip = sb.ToString();
                 sb.Clear();
             }
