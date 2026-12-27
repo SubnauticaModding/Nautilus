@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nautilus.Patchers;
+using Nautilus.Patchers.HandlerPatches;
 using Nautilus.Utility;
 using Story;
 using UnityEngine;

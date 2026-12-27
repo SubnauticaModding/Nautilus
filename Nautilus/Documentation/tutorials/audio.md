@@ -1,35 +1,44 @@
 # FMOD and Custom Audio
 
-This is a tutorial on adding custom sounds to Subnautica using FMOD.
+This is a tutorial on adding custom sounds to Subnautica that integrate seamlessly with FMOD systems.
 
 ## What is FMOD?
 
-[FMOD](https://www.fmod.com/) is the proprietary sound engine used by Subnautica. The specific version used by
+[FMOD](https://www.fmod.com/) is the third-party sound engine used by Subnautica. The specific version used by
 Subnautica
 is [FMOD for Unity](https://www.fmod.com/unity), also known as FMODUnity.
 
-The developers of Subnautica used a program called FMOD Studio, software specifically designed to create sound events,
-buses, effects, etc. for use in games. Unfortunately, modders cannot utilize this until the game's metadata is released.
+### FMOD Studio
+The developers of Subnautica used a program called [FMOD Studio](https://www.fmod.com/download#fmodstudio), which is software specifically designed to add sounds to games with a plethora of additional features for mixing and effects. The game was created using FMOD Studio 2.01.15 for both Subnautica and Below Zero.
 
-Therefore, FMOD support for mods is relatively limited. However, many options still exist, as this guide will show.
+Since this guide was originally written, FMOD Studio has become freely accessible and can be used by modders to add custom sound events to the game. This guide primarily documents the FMOD utilities provided by Nautilus, which are convenient workarounds that require no external software, but they do not register events in the same way.
+
+![Screenshot of the FMOD Studio UI with several folders of events](../images/tutorials/fmod-studio-ui.png)
+A screenshot of an FMOD Studio project for a Subnautica mod.
 
 ## Can I Use Unity Audio?
 
-While Unity audio (AudioSources, AudioClips, etc.) does function in Subnautica thanks to the BepInEx pack, it has
-various issues:
+While yes, Unity audio (AudioSources, AudioClips, etc.) does function in Subnautica
+thanks to the BepInEx pack that we use, it has various problems:
 
 - It is not affected by the volume slider.
 - Any effects, such as muffling and reverb, are not supported.
 - These sounds continue to play while the game is paused.
-- A problematic setup can cause ear-piercing screeching sounds.
-- There is a risk of it using the wrong sound device.
-- Unity audio cannot directly be used in any of the game's sound systems.
+- In some cases users report hearing a terrible ear-piercing, screeching sound.
+- It may send audio to the wrong output device.
+- Unity audio cannot directly be used in *any* of the game's sound systems.
+- Not all users use the same BepInEx fork, meaning it will not work for everyone.
 
-There is, however, no issue with converting an AudioClip to an FMOD Event.
+There is, however, no difficulty with converting an AudioClip to an FMOD Event.
+
+> [!WARNING]
+> While converting AudioClips to FMOD Events is an established practice in many mods, it is not very efficient. This process involves storing the raw audio data loosely in memory which does not allow for streaming and other optimizations. This is a major reason behind long load times and excessive memory usage in large content mods.
 
 ## Important Concepts
 
 ### Sounds
+
+**FMOD documentation**: https://fmod.com/docs/2.01/api/core-api-sound.html.
 
 A `Sound` in FMOD is a struct which essentially points to byte data of an audio clip. Sounds also have a `MODE`, as
 explained below. Sounds are necessary to create events.
@@ -41,67 +50,74 @@ You cannot (or at least generally should not) directly play a Sound. Instead, re
 
 ### Events
 
-FMOD events are what the game actually recognizes, interacts with and executes to play audio. Events
-can contain one sound or multiple random sounds, are assigned a bus, and can have various effects added.
+**FMOD documentation**: [EventDescription](https://fmod.com/docs/2.01/api/studio-api-eventdescription.html) | [EventInstance](https://fmod.com/docs/2.01/api/studio-api-eventinstance.html).
+
+Events are essential to playing audio in-game. According to the [FMOD Studio API Guide](https://fmod.com/docs/2.01/api/studio-guide.html#playing-events):
+
+> An event is an instanceable unit of sound content that can be triggered, controlled and stopped from game code. Everything that produces a sound in a game should have a corresponding event
+
+Events can contain one sound or multiple random sounds. Each event is assigned to a bus, and they can have various effects applied.
 
 Every FMOD Event has a path and an ID. In custom sounds these are interchangeable. The path/ID is required to play the
-sound.
+sound. Here is an example of a path: `event:/bz/creature/glow_whale/call`. Paths do not necessarily have to follow this format to be playable.
 
 To directly register a sound (or multiple) as an event, use the methods in
 the [CustomSoundHandler](xref:Nautilus.Handlers.CustomSoundHandler).
 
 ### FMODAssets
 
-This is a concept created by Unknown Worlds, rather than being a part of FMOD. An `FMODAsset` is a type of
+This is a concept created by Unknown Worlds, rather than a core part of FMOD (it could also have possibly originated from a Unity plugin). An `FMODAsset` is a type of
 [ScriptableObject](https://docs.unity3d.com/6000.1/Documentation/Manual/class-ScriptableObject.html)
-that contains fields for the event's `path` and `id`. These are used by the vast majority of the game's sound systems.
-In most cases, the game's system only uses the path, but it's a good practice to set both values (though for custom
-sounds, the two are interchangeable).
+that holds fields for an event's `path` and `id`. These are used by the vast majority of the game's sound systems.
+In many cases, the game's system only uses the path, but it's a good practice to set both values (for custom sounds, the path and ID are often interchangeable).
+
+![An FMODAsset ScriptableObject in the Unity Editor where the asset name is garry underscore idle and path field is event colon slash creature slash garry slash idle and id field is open curly bracket 8fe12e63 dash 374e dash 469a dash 8416 dash 19eb187b7fe9 close curly bracket](../images/tutorials/fmod-asset-example-garry-idle.png)
 
 To quickly create an FMOD Asset, you can call
 [AudioUtils.GetFmodAsset](https://subnauticamodding.github.io/Nautilus/api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_GetFmodAsset_System_String_System_String_),
 store the result, and use it as needed.
-It is recommended that you cache this reference to prevent memory leaks.
+It is recommended that you cache FmodAssets to avoid creating instances that remain in memory indefinitely.
 
-[List of FMOD Events for SN1](https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/SN1-FMODEvents.txt)
+- **List of FMOD Events for Subnautica**: [SN1-FMODEvents.txt](https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/SN1-FMODEvents.txt)
 
-[List of FMOD Events for BZ](https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/BZ-FMODEvents.txt)
+- **List of FMOD Events for Below Zero**: [BZ-FMODEvents.txt](https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/BZ-FMODEvents.txt)
 
 #### Common ways to play FMOD Assets:
 
-1. Assigning it to the `asset` field on one of the following built-in components. These components do not typically play
-   the event automatically.
+1. Assigning it to the `asset` field on the following built-in components (use the `SetAsset()` method at runtime):
     - `FMOD_CustomEmitter`
     - `FMOD_CustomLoopingEmitter`
-    - `FMOD_StudioEventEmitter`
-2. Using `Utils.PlayFMODAsset(asset, position)`
-    - Don't use the overload that doesn't take a position— this typically results in silence, regardless of mode.
-    - Do not confuse `Utils` with `UWE.Utils`. These are two different classes.
+2. Setting the `path` field on the `FMOD_StudioEventEmitter` component.
+3. Using `FMODUWE.PlayOneShot(asset, position)`, or `global::Utils.PlayFMODAsset(asset, position)`
+    - Always provide a position when possible.
 
 ### Buses
 
-In FMOD, "buses" are used to organize sounds into categories, typically for volume control and special effects. For
-instance, most buses are affected by various aspects of the game, such as being inside a base or swimming underwater.
+**FMOD documentation**: https://fmod.com/docs/2.01/api/studio-api-bus.html
+
+In FMOD, buses or "mixer buses" are used to organize sounds into categories, primarily for volume control and special effects. For
+example, many buses can be affected by various aspects of the game, such as when the player is inside a base or swimming underwater.
 This is how muffling effects are controlled.
 
-Every sound event must be assigned a valid bus. You can find a complete list of bus paths for SN1
-[here](https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/SN1-FMODBuses.txt),
-and a list for BZ
-[here](https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/BZ-FMODBuses.txt).
+Every sound event must be assigned a valid bus. You can find a complete list of bus 
+paths for Subnautica [here](https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/SN1-FMODBuses.txt), and a list for Below Zero [here](https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/BZ-FMODBuses.txt).
 
 ### Modes
 
-FMOD sounds can have various 'modes' applied to them. At least some must be applied for any sound to work properly. This
+**FMOD documentation**: https://fmod.com/docs/2.01/api/core-api-common.html#fmod_mode
+> Sound description bitfields, bitwise OR them together for loading and describing sounds.
+
+Sounds can have various 'modes' applied to them. At least some must be applied for any sound to work properly. This
 is especially important for the distinction between directional (3D) and non-directional (2D) audio.
 
 #### Recommended modes:
 
-- For 3D sounds: [AudioUtils.StandardSoundModes_3D](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_3D):
+- For common 3D sounds: [AudioUtils.StandardSoundModes_3D](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_3D):
   `MODE._3D | MODE.ACCURATETIME | MODE._3D_LINEARSQUAREROLLOFF`
-- For 2D sounds: [AudioUtils.StandardSoundModes_2D](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_2D):
+- For common 2D sounds: [AudioUtils.StandardSoundModes_2D](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_2D):
   `MODE._2D | MODE.ACCURATETIME`
-- For music: [AudioUtils.StandardSoundModes_Stream](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_Stream):
-  `MODE._2D | MODE.ACCURATETIME | MODE.CREATESTREAM` (this is a complicated topic of optimization)
+- For streamed 2D sounds: [AudioUtils.StandardSoundModes_Stream](xref:Nautilus.Utility.AudioUtils.StandardSoundModes_Stream):
+  `MODE._2D | MODE.ACCURATETIME | MODE.CREATESTREAM` (e.g. music or ambience)
 
 ## The FModSoundBuilder
 
@@ -183,5 +199,5 @@ builder.CreateNewEvent("EpicBiomeMusic", AudioUtils.BusPaths.Music)
 If you wanted to, you could now play one of those sounds like this:
 
 ```csharp
-Utils.PlayFMODAsset(Nautilus.Utility.AudioUtils.GetFmodAsset("NewCreatureSound"), Player.main.transform.position);
+FMODUWE.PlayOneShot(Nautilus.Utility.AudioUtils.GetFmodAsset("NewCreatureSound"), Player.main.transform.position);
 ```

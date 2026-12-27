@@ -7,7 +7,7 @@ using Nautilus.Utility;
 using UnityEngine;
 using UWE;
 
-namespace Nautilus.Patchers;
+namespace Nautilus.Patchers.HandlerPatches;
 
 internal static class BiomePatcher
 {

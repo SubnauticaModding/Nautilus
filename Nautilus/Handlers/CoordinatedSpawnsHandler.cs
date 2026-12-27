@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nautilus.Assets;
 using Nautilus.Patchers;
+using Nautilus.Patchers.HandlerPatches;
 using Nautilus.Utility;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -20,7 +21,7 @@ public static class CoordinatedSpawnsHandler
     /// <param name="spawnInfo">the SpawnInfo to spawn.</param>
     public static void RegisterCoordinatedSpawn(SpawnInfo spawnInfo)
     {
-        if (!LargeWorldStreamerPatcher.SpawnInfos.Add(spawnInfo))
+        if (!CoordinatedSpawnsPatcher.SpawnInfos.Add(spawnInfo))
         {
             InternalLogger.Error($"SpawnInfo {spawnInfo} already registered.");
             return;
@@ -29,7 +30,7 @@ public static class CoordinatedSpawnsHandler
         if (LargeWorldStreamer.main)
         {
             var batch = LargeWorldStreamer.main.GetContainingBatch(spawnInfo.SpawnPosition);
-            LargeWorldStreamerPatcher.BatchToSpawnInfos.GetOrAddNew(batch).Add(spawnInfo);
+            CoordinatedSpawnsPatcher.BatchToSpawnInfos.GetOrAddNew(batch).Add(spawnInfo);
         }
     }
 

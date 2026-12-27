@@ -4,6 +4,9 @@ using BepInEx;
 using HarmonyLib;
 using Nautilus.Handlers;
 using Nautilus.Patchers;
+using Nautilus.Patchers.Fixes;
+using Nautilus.Patchers.HandlerPatches;
+using Nautilus.Patchers.PdaData;
 using Nautilus.Utility;
 using Nautilus.Utility.ModMessages;
 using UnityEngine;
@@ -69,7 +72,7 @@ public class Initializer : BaseUnityPlugin
         ItemActionPatcher.Patch(_harmony);
         LootDistributionPatcher.Patch(_harmony);
         WorldEntityDatabasePatcher.Patch(_harmony);
-        LargeWorldStreamerPatcher.Patch(_harmony);
+        CoordinatedSpawnsPatcher.Patch(_harmony);
         SaveUtilsPatcher.Patch(_harmony);
         TooltipPatcher.Patch(_harmony);
         SurvivalPatcher.Patch(_harmony);
