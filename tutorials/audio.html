@@ -93,88 +93,105 @@
         <article data-uid="">
 <h1 id="fmod-and-custom-audio">FMOD and Custom Audio</h1>
 
-<p>This is a tutorial on adding custom sounds to Subnautica using FMOD.</p>
+<p>This is a tutorial on adding custom sounds to Subnautica that integrate seamlessly with FMOD systems.</p>
 <h2 id="what-is-fmod">What is FMOD?</h2>
-<p><a href="https://www.fmod.com/">FMOD</a> is the proprietary sound engine used by Subnautica. The specific version used by
+<p><a href="https://www.fmod.com/">FMOD</a> is the third-party sound engine used by Subnautica. The specific version used by
 Subnautica
 is <a href="https://www.fmod.com/unity">FMOD for Unity</a>, also known as FMODUnity.</p>
-<p>The developers of Subnautica used a program called FMOD Studio, software specifically designed to create sound events,
-buses, effects, etc. for use in games. Unfortunately, modders cannot utilize this until the game's metadata is released.</p>
-<p>Therefore, FMOD support for mods is relatively limited. However, many options still exist, as this guide will show.</p>
+<h3 id="fmod-studio">FMOD Studio</h3>
+<p>The developers of Subnautica used a program called <a href="https://www.fmod.com/download#fmodstudio">FMOD Studio</a>, which is software specifically designed to add sounds to games with a plethora of additional features for mixing and effects. The game was created using FMOD Studio 2.01.15 for both Subnautica and Below Zero.</p>
+<p>Since this guide was originally written, FMOD Studio has become freely accessible and can be used by modders to add custom sound events to the game. This guide primarily documents the FMOD utilities provided by Nautilus, which are convenient workarounds that require no external software, but they do not register events in the same way.</p>
+<p><img src="../Documentation/images/tutorials/fmod-studio-ui.png" alt="Screenshot of the FMOD Studio UI with several folders of events">
+A screenshot of an FMOD Studio project for a Subnautica mod.</p>
 <h2 id="can-i-use-unity-audio">Can I Use Unity Audio?</h2>
-<p>While Unity audio (AudioSources, AudioClips, etc.) does function in Subnautica thanks to the BepInEx pack, it has
-various issues:</p>
+<p>While yes, Unity audio (AudioSources, AudioClips, etc.) does function in Subnautica
+thanks to the BepInEx pack that we use, it has various problems:</p>
 <ul>
 <li>It is not affected by the volume slider.</li>
 <li>Any effects, such as muffling and reverb, are not supported.</li>
 <li>These sounds continue to play while the game is paused.</li>
-<li>A problematic setup can cause ear-piercing screeching sounds.</li>
-<li>There is a risk of it using the wrong sound device.</li>
-<li>Unity audio cannot directly be used in any of the game's sound systems.</li>
+<li>In some cases users report hearing a terrible ear-piercing, screeching sound.</li>
+<li>It may send audio to the wrong output device.</li>
+<li>Unity audio cannot directly be used in <em>any</em> of the game's sound systems.</li>
+<li>Not all users use the same BepInEx fork, meaning it will not work for everyone.</li>
 </ul>
-<p>There is, however, no issue with converting an AudioClip to an FMOD Event.</p>
+<p>There is, however, no difficulty with converting an AudioClip to an FMOD Event.</p>
+<div class="WARNING">
+<h5>Warning</h5>
+<p>While converting AudioClips to FMOD Events is an established practice in many mods, it is not very efficient. This process involves storing the raw audio data loosely in memory which does not allow for streaming and other optimizations. This is a major reason behind long load times and excessive memory usage in large content mods.</p>
+</div>
 <h2 id="important-concepts">Important Concepts</h2>
 <h3 id="sounds">Sounds</h3>
+<p><strong>FMOD documentation</strong>: <a href="https://fmod.com/docs/2.01/api/core-api-sound.html">https://fmod.com/docs/2.01/api/core-api-sound.html</a>.</p>
 <p>A <code>Sound</code> in FMOD is a struct which essentially points to byte data of an audio clip. Sounds also have a <code>MODE</code>, as
 explained below. Sounds are necessary to create events.</p>
 <p>To create a Sound, see <a href="https://subnauticamodding.github.io/Nautilus/api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_CreateSound_UnityEngine_AudioClip_FMOD_MODE_">AudioUtils.CreateSound</a> and similar methods in the
 same class. In Nautilus, you can create a Sound from a Unity AudioClip (with an Asset Bundle) or a raw sound file.</p>
 <p>You cannot (or at least generally should not) directly play a Sound. Instead, register the sound as an Event.</p>
 <h3 id="events">Events</h3>
-<p>FMOD events are what the game actually recognizes, interacts with and executes to play audio. Events
-can contain one sound or multiple random sounds, are assigned a bus, and can have various effects added.</p>
+<p><strong>FMOD documentation</strong>: <a href="https://fmod.com/docs/2.01/api/studio-api-eventdescription.html">EventDescription</a> | <a href="https://fmod.com/docs/2.01/api/studio-api-eventinstance.html">EventInstance</a>.</p>
+<p>Events are essential to playing audio in-game. According to the <a href="https://fmod.com/docs/2.01/api/studio-guide.html#playing-events">FMOD Studio API Guide</a>:</p>
+<blockquote>
+<p>An event is an instanceable unit of sound content that can be triggered, controlled and stopped from game code. Everything that produces a sound in a game should have a corresponding event</p>
+</blockquote>
+<p>Events can contain one sound or multiple random sounds. Each event is assigned to a bus, and they can have various effects applied.</p>
 <p>Every FMOD Event has a path and an ID. In custom sounds these are interchangeable. The path/ID is required to play the
-sound.</p>
+sound. Here is an example of a path: <code>event:/bz/creature/glow_whale/call</code>. Paths do not necessarily have to follow this format to be playable.</p>
 <p>To directly register a sound (or multiple) as an event, use the methods in
 the <a class="xref" href="../api/Nautilus.Handlers.CustomSoundHandler.html">CustomSoundHandler</a>.</p>
 <h3 id="fmodassets">FMODAssets</h3>
-<p>This is a concept created by Unknown Worlds, rather than being a part of FMOD. An <code>FMODAsset</code> is a type of
+<p>This is a concept created by Unknown Worlds, rather than a core part of FMOD (it could also have possibly originated from a Unity plugin). An <code>FMODAsset</code> is a type of
 <a href="https://docs.unity3d.com/6000.1/Documentation/Manual/class-ScriptableObject.html">ScriptableObject</a>
-that contains fields for the event's <code>path</code> and <code>id</code>. These are used by the vast majority of the game's sound systems.
-In most cases, the game's system only uses the path, but it's a good practice to set both values (though for custom
-sounds, the two are interchangeable).</p>
+that holds fields for an event's <code>path</code> and <code>id</code>. These are used by the vast majority of the game's sound systems.
+In many cases, the game's system only uses the path, but it's a good practice to set both values (for custom sounds, the path and ID are often interchangeable).</p>
+<p><img src="../Documentation/images/tutorials/fmod-asset-example-garry-idle.png" alt="An FMODAsset ScriptableObject in the Unity Editor where the asset name is garry underscore idle and path field is event colon slash creature slash garry slash idle and id field is open curly bracket 8fe12e63 dash 374e dash 469a dash 8416 dash 19eb187b7fe9 close curly bracket"></p>
 <p>To quickly create an FMOD Asset, you can call
 <a href="https://subnauticamodding.github.io/Nautilus/api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_GetFmodAsset_System_String_System_String_">AudioUtils.GetFmodAsset</a>,
 store the result, and use it as needed.
-It is recommended that you cache this reference to prevent memory leaks.</p>
-<p><a href="https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/SN1-FMODEvents.txt">List of FMOD Events for SN1</a></p>
-<p><a href="https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/BZ-FMODEvents.txt">List of FMOD Events for BZ</a></p>
+It is recommended that you cache FmodAssets to avoid creating instances that remain in memory indefinitely.</p>
+<ul>
+<li><p><strong>List of FMOD Events for Subnautica</strong>: <a href="https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/SN1-FMODEvents.txt">SN1-FMODEvents.txt</a></p>
+</li>
+<li><p><strong>List of FMOD Events for Below Zero</strong>: <a href="https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/BZ-FMODEvents.txt">BZ-FMODEvents.txt</a></p>
+</li>
+</ul>
 <h4 id="common-ways-to-play-fmod-assets">Common ways to play FMOD Assets:</h4>
 <ol>
-<li>Assigning it to the <code>asset</code> field on one of the following built-in components. These components do not typically play
-the event automatically.
+<li>Assigning it to the <code>asset</code> field on the following built-in components (use the <code>SetAsset()</code> method at runtime):
 <ul>
 <li><code>FMOD_CustomEmitter</code></li>
 <li><code>FMOD_CustomLoopingEmitter</code></li>
-<li><code>FMOD_StudioEventEmitter</code></li>
 </ul>
 </li>
-<li>Using <code>Utils.PlayFMODAsset(asset, position)</code>
+<li>Setting the <code>path</code> field on the <code>FMOD_StudioEventEmitter</code> component.</li>
+<li>Using <code>FMODUWE.PlayOneShot(asset, position)</code>, or <code>global::Utils.PlayFMODAsset(asset, position)</code>
 <ul>
-<li>Don't use the overload that doesn't take a position— this typically results in silence, regardless of mode.</li>
-<li>Do not confuse <code>Utils</code> with <code>UWE.Utils</code>. These are two different classes.</li>
+<li>Always provide a position when possible.</li>
 </ul>
 </li>
 </ol>
 <h3 id="buses">Buses</h3>
-<p>In FMOD, &quot;buses&quot; are used to organize sounds into categories, typically for volume control and special effects. For
-instance, most buses are affected by various aspects of the game, such as being inside a base or swimming underwater.
+<p><strong>FMOD documentation</strong>: <a href="https://fmod.com/docs/2.01/api/studio-api-bus.html">https://fmod.com/docs/2.01/api/studio-api-bus.html</a></p>
+<p>In FMOD, buses or &quot;mixer buses&quot; are used to organize sounds into categories, primarily for volume control and special effects. For
+example, many buses can be affected by various aspects of the game, such as when the player is inside a base or swimming underwater.
 This is how muffling effects are controlled.</p>
-<p>Every sound event must be assigned a valid bus. You can find a complete list of bus paths for SN1
-<a href="https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/SN1-FMODBuses.txt">here</a>,
-and a list for BZ
-<a href="https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/BZ-FMODBuses.txt">here</a>.</p>
+<p>Every sound event must be assigned a valid bus. You can find a complete list of bus
+paths for Subnautica <a href="https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/SN1-FMODBuses.txt">here</a>, and a list for Below Zero <a href="https://github.com/SubnauticaModding/Nautilus/blob/master/Nautilus/Documentation/resources/BZ-FMODBuses.txt">here</a>.</p>
 <h3 id="modes">Modes</h3>
-<p>FMOD sounds can have various 'modes' applied to them. At least some must be applied for any sound to work properly. This
+<p><strong>FMOD documentation</strong>: <a href="https://fmod.com/docs/2.01/api/core-api-common.html#fmod_mode">https://fmod.com/docs/2.01/api/core-api-common.html#fmod_mode</a></p>
+<blockquote>
+<p>Sound description bitfields, bitwise OR them together for loading and describing sounds.</p>
+</blockquote>
+<p>Sounds can have various 'modes' applied to them. At least some must be applied for any sound to work properly. This
 is especially important for the distinction between directional (3D) and non-directional (2D) audio.</p>
 <h4 id="recommended-modes">Recommended modes:</h4>
 <ul>
-<li>For 3D sounds: <a class="xref" href="../api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_StandardSoundModes_3D">AudioUtils.StandardSoundModes_3D</a>:
+<li>For common 3D sounds: <a class="xref" href="../api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_StandardSoundModes_3D">AudioUtils.StandardSoundModes_3D</a>:
 <code>MODE._3D | MODE.ACCURATETIME | MODE._3D_LINEARSQUAREROLLOFF</code></li>
-<li>For 2D sounds: <a class="xref" href="../api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_StandardSoundModes_2D">AudioUtils.StandardSoundModes_2D</a>:
+<li>For common 2D sounds: <a class="xref" href="../api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_StandardSoundModes_2D">AudioUtils.StandardSoundModes_2D</a>:
 <code>MODE._2D | MODE.ACCURATETIME</code></li>
-<li>For music: <a class="xref" href="../api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_StandardSoundModes_Stream">AudioUtils.StandardSoundModes_Stream</a>:
-<code>MODE._2D | MODE.ACCURATETIME | MODE.CREATESTREAM</code> (this is a complicated topic of optimization)</li>
+<li>For streamed 2D sounds: <a class="xref" href="../api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_StandardSoundModes_Stream">AudioUtils.StandardSoundModes_Stream</a>:
+<code>MODE._2D | MODE.ACCURATETIME | MODE.CREATESTREAM</code> (e.g. music or ambience)</li>
 </ul>
 <h2 id="the-fmodsoundbuilder">The FModSoundBuilder</h2>
 <p>The <a class="xref" href="../api/Nautilus.FMod.FModSoundBuilder.html">FModSoundBuilder</a> is a helpful builder class that simplifies the registration
@@ -235,7 +252,7 @@ builder.CreateNewEvent(&quot;EpicBiomeMusic&quot;, AudioUtils.BusPaths.Music)
     .Register();
 </code></pre>
 <p>If you wanted to, you could now play one of those sounds like this:</p>
-<pre><code class="lang-csharp">Utils.PlayFMODAsset(Nautilus.Utility.AudioUtils.GetFmodAsset(&quot;NewCreatureSound&quot;), Player.main.transform.position);
+<pre><code class="lang-csharp">FMODUWE.PlayOneShot(Nautilus.Utility.AudioUtils.GetFmodAsset(&quot;NewCreatureSound&quot;), Player.main.transform.position);
 </code></pre>
 
 </article>

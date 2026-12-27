@@ -743,7 +743,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Nautilus.FMod.FModSoundBuilder",
-      "Summary": "Allows for easy creation and registration of sounds from an Asset Bundle."
+      "Summary": "Allows for easy creation and registration of many sounds from a folder or Asset Bundle."
     },
     {
       "type": "ManagedReference",
@@ -3487,6 +3487,26 @@
       "output": {
         "resource": {
           "relative_path": "Documentation/images/tutorials/edit-csproj.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "Documentation/images/tutorials/fmod-asset-example-garry-idle.png",
+      "output": {
+        "resource": {
+          "relative_path": "Documentation/images/tutorials/fmod-asset-example-garry-idle.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "Documentation/images/tutorials/fmod-studio-ui.png",
+      "output": {
+        "resource": {
+          "relative_path": "Documentation/images/tutorials/fmod-studio-ui.png"
         }
       },
       "version": ""
