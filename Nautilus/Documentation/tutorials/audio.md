@@ -8,9 +8,13 @@ This is a tutorial on adding custom sounds to Subnautica that integrate seamless
 Subnautica
 is [FMOD for Unity](https://www.fmod.com/unity), also known as FMODUnity.
 
+### FMOD Studio
 The developers of Subnautica used a program called [FMOD Studio](https://www.fmod.com/download#fmodstudio), which is software specifically designed to add sounds to games with a plethora of additional features for mixing and effects. The game was created using FMOD Studio 2.01.15 for both Subnautica and Below Zero.
 
 Since this guide was originally written, FMOD Studio has become freely accessible and can be used by modders to add custom sound events to the game. This guide primarily documents the FMOD utilities provided by Nautilus, which are convenient workarounds that require no external software, but they do not register events in the same way.
+
+![Screenshot of the FMOD Studio UI with several folders of events](../images/tutorials/fmod-studio-ui.png)
+A screenshot of an FMOD Studio project for a Subnautica mod.
 
 ## Can I Use Unity Audio?
 
