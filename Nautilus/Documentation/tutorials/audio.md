@@ -193,5 +193,5 @@ builder.CreateNewEvent("EpicBiomeMusic", AudioUtils.BusPaths.Music)
 If you wanted to, you could now play one of those sounds like this:
 
 ```csharp
-Utils.PlayFMODAsset(Nautilus.Utility.AudioUtils.GetFmodAsset("NewCreatureSound"), Player.main.transform.position);
+FMODUWE.PlayOneShot(Nautilus.Utility.AudioUtils.GetFmodAsset("NewCreatureSound"), Player.main.transform.position);
 ```
