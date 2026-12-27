@@ -21,7 +21,7 @@ public class FModSoundBuilder : IFModSoundBuilder
     private string _id;
     private string _bus;
     private MODE? _mode;
-    private (float, float)? _minAndMaxDistances; // Item1: min, Item2: max
+    private (float min, float max)? _minAndMaxDistances;
     private float? _fadeDuration;
     private string _clipName;
     private string[] _clipNamesForMultipleSounds;
@@ -204,7 +204,7 @@ public class FModSoundBuilder : IFModSoundBuilder
     {
         if (_minAndMaxDistances.HasValue)
         {
-            sound.set3DMinMaxDistance(_minAndMaxDistances.Value.Item1, _minAndMaxDistances.Value.Item2);
+            sound.set3DMinMaxDistance(_minAndMaxDistances.Value.min, _minAndMaxDistances.Value.max);
         }
 
         if (_fadeDuration is > 0)
