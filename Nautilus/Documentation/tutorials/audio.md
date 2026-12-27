@@ -28,7 +28,7 @@ thanks to the BepInEx pack that we use, it has various problems:
 There is, however, no difficulty with converting an AudioClip to an FMOD Event.
 
 > [!WARNING]
-> While converting AudioClips to FMOD Events is an established practice in many mods, it is not very efficient. This process involves storing the raw audio data loosely in memory which does not allow for streaming and other optimizations.
+> While converting AudioClips to FMOD Events is an established practice in many mods, it is not very efficient. This process involves storing the raw audio data loosely in memory which does not allow for streaming and other optimizations. This is a major reason behind long load times and excessive memory usage in large content mods.
 
 ## Important Concepts
 
