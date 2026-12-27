@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="Nautilus_Json_SaveDataCache" data-uid="Nautilus.Json.SaveDataCache" class="text-break">
-Class SaveDataCache  
+    <span dir="auto">Class SaveDataCache</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -211,10 +218,10 @@ Class SaveDataCache
 </h2>
 
 
-  <a id="Nautilus_Json_SaveDataCache__ctor_" data-uid="Nautilus.Json.SaveDataCache.#ctor*"></a>
+  <a id="Nautilus_Json_SaveDataCache__ctor_" data-uid="Nautilus.Json.SaveDataCache.#ctor*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache__ctor" data-uid="Nautilus.Json.SaveDataCache.#ctor">
-  SaveDataCache()
+    <span dir="auto">SaveDataCache()</span>
   
   </h3>
 
@@ -242,10 +249,10 @@ if declared, or with default values otherwise.</div>
 </h2>
 
 
-  <a id="Nautilus_Json_SaveDataCache_JsonFilePath_" data-uid="Nautilus.Json.SaveDataCache.JsonFilePath*"></a>
+  <a id="Nautilus_Json_SaveDataCache_JsonFilePath_" data-uid="Nautilus.Json.SaveDataCache.JsonFilePath*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_JsonFilePath" data-uid="Nautilus.Json.SaveDataCache.JsonFilePath">
-  JsonFilePath
+    <span dir="auto">JsonFilePath</span>
   
   </h3>
 
@@ -277,10 +284,10 @@ if declared, or with default values otherwise.</div>
 </h2>
 
 
-  <a id="Nautilus_Json_SaveDataCache_Load_" data-uid="Nautilus.Json.SaveDataCache.Load*"></a>
+  <a id="Nautilus_Json_SaveDataCache_Load_" data-uid="Nautilus.Json.SaveDataCache.Load*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_Load_System_Boolean_" data-uid="Nautilus.Json.SaveDataCache.Load(System.Boolean)">
-  Load(bool)
+    <span dir="auto">Load(bool)</span>
   
   </h3>
 
@@ -299,7 +306,7 @@ If you are overriding this in a subclass, be aware that <a class="xref" href="Na
   <dl class="parameters">
     <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd>Whether a new JSON file should be created with default values if it does not
-            already exist.</dd>
+already exist.</dd>
   </dl>
 
 
@@ -326,10 +333,10 @@ If you are overriding this in a subclass, be aware that <a class="xref" href="Na
   </dl>
 
 
-  <a id="Nautilus_Json_SaveDataCache_LoadAsync_" data-uid="Nautilus.Json.SaveDataCache.LoadAsync*"></a>
+  <a id="Nautilus_Json_SaveDataCache_LoadAsync_" data-uid="Nautilus.Json.SaveDataCache.LoadAsync*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_LoadAsync_System_Boolean_" data-uid="Nautilus.Json.SaveDataCache.LoadAsync(System.Boolean)">
-  LoadAsync(bool)
+    <span dir="auto">LoadAsync(bool)</span>
   
   </h3>
 
@@ -344,7 +351,7 @@ If you are overriding this in a subclass, be aware that <a class="xref" href="Na
   <dl class="parameters">
     <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd>Whether a new JSON file should be created with default values if it does not
-            already exist.</dd>
+already exist.</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
@@ -376,10 +383,10 @@ If you are overriding this in a subclass, be aware that <a class="xref" href="Na
   </dl>
 
 
-  <a id="Nautilus_Json_SaveDataCache_LoadWithConverters_" data-uid="Nautilus.Json.SaveDataCache.LoadWithConverters*"></a>
+  <a id="Nautilus_Json_SaveDataCache_LoadWithConverters_" data-uid="Nautilus.Json.SaveDataCache.LoadWithConverters*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_LoadWithConverters_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.SaveDataCache.LoadWithConverters(System.Boolean,Newtonsoft.Json.JsonConverter[])">
-  LoadWithConverters(bool, params JsonConverter[])
+    <span dir="auto">LoadWithConverters(bool, params JsonConverter[])</span>
   
   </h3>
 
@@ -394,10 +401,10 @@ If you are overriding this in a subclass, be aware that <a class="xref" href="Na
   <dl class="parameters">
     <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd>Whether a new JSON file should be created with default values if it does not
-            already exist.</dd>
+already exist.</dd>
     <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
     <dd>Optional <span class="xref">Newtonsoft.Json.JsonConverter</span>s to be used for serialization.
-            The <a class="xref" href="Nautilus.Json.JsonFile.html#Nautilus_Json_JsonFile_AlwaysIncludedJsonConverters">AlwaysIncludedJsonConverters</a> will always be used, regardless of whether you pass them.</dd>
+The <a class="xref" href="Nautilus.Json.JsonFile.html#Nautilus_Json_JsonFile_AlwaysIncludedJsonConverters">AlwaysIncludedJsonConverters</a> will always be used, regardless of whether you pass them.</dd>
   </dl>
 
 
@@ -423,10 +430,10 @@ If you are overriding this in a subclass, be aware that <a class="xref" href="Na
   </dl>
 
 
-  <a id="Nautilus_Json_SaveDataCache_LoadWithConvertersAsync_" data-uid="Nautilus.Json.SaveDataCache.LoadWithConvertersAsync*"></a>
+  <a id="Nautilus_Json_SaveDataCache_LoadWithConvertersAsync_" data-uid="Nautilus.Json.SaveDataCache.LoadWithConvertersAsync*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_LoadWithConvertersAsync_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.SaveDataCache.LoadWithConvertersAsync(System.Boolean,Newtonsoft.Json.JsonConverter[])">
-  LoadWithConvertersAsync(bool, params JsonConverter[])
+    <span dir="auto">LoadWithConvertersAsync(bool, params JsonConverter[])</span>
   
   </h3>
 
@@ -441,10 +448,10 @@ If you are overriding this in a subclass, be aware that <a class="xref" href="Na
   <dl class="parameters">
     <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd>Whether a new JSON file should be created with default values if it does not
-            already exist.</dd>
+already exist.</dd>
     <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
     <dd>Optional <span class="xref">Newtonsoft.Json.JsonConverter</span>s to be used for serialization.
-            The <a class="xref" href="Nautilus.Json.JsonFile.html#Nautilus_Json_JsonFile_AlwaysIncludedJsonConverters">AlwaysIncludedJsonConverters</a> will always be used, regardless of whether you pass them.</dd>
+The <a class="xref" href="Nautilus.Json.JsonFile.html#Nautilus_Json_JsonFile_AlwaysIncludedJsonConverters">AlwaysIncludedJsonConverters</a> will always be used, regardless of whether you pass them.</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
@@ -475,10 +482,10 @@ If you are overriding this in a subclass, be aware that <a class="xref" href="Na
   </dl>
 
 
-  <a id="Nautilus_Json_SaveDataCache_Save_" data-uid="Nautilus.Json.SaveDataCache.Save*"></a>
+  <a id="Nautilus_Json_SaveDataCache_Save_" data-uid="Nautilus.Json.SaveDataCache.Save*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_Save" data-uid="Nautilus.Json.SaveDataCache.Save">
-  Save()
+    <span dir="auto">Save()</span>
   
   </h3>
 
@@ -518,10 +525,10 @@ function <a class="xref" href="Nautilus.Json.SaveDataCache.html#Nautilus_Json_Sa
   </dl>
 
 
-  <a id="Nautilus_Json_SaveDataCache_SaveAsync_" data-uid="Nautilus.Json.SaveDataCache.SaveAsync*"></a>
+  <a id="Nautilus_Json_SaveDataCache_SaveAsync_" data-uid="Nautilus.Json.SaveDataCache.SaveAsync*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_SaveAsync" data-uid="Nautilus.Json.SaveDataCache.SaveAsync">
-  SaveAsync()
+    <span dir="auto">SaveAsync()</span>
   
   </h3>
 
@@ -562,10 +569,10 @@ function <a class="xref" href="Nautilus.Json.SaveDataCache.html#Nautilus_Json_Sa
   </dl>
 
 
-  <a id="Nautilus_Json_SaveDataCache_SaveWithConverters_" data-uid="Nautilus.Json.SaveDataCache.SaveWithConverters*"></a>
+  <a id="Nautilus_Json_SaveDataCache_SaveWithConverters_" data-uid="Nautilus.Json.SaveDataCache.SaveWithConverters*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_SaveWithConverters_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.SaveDataCache.SaveWithConverters(Newtonsoft.Json.JsonConverter[])">
-  SaveWithConverters(params JsonConverter[])
+    <span dir="auto">SaveWithConverters(params JsonConverter[])</span>
   
   </h3>
 
@@ -580,7 +587,7 @@ function <a class="xref" href="Nautilus.Json.SaveDataCache.html#Nautilus_Json_Sa
   <dl class="parameters">
     <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
     <dd>Optional <span class="xref">Newtonsoft.Json.JsonConverter</span>s to be used for deserialization.
-            The <a class="xref" href="Nautilus.Json.JsonFile.html#Nautilus_Json_JsonFile_AlwaysIncludedJsonConverters">AlwaysIncludedJsonConverters</a> will always be used, regardless of whether you pass them.</dd>
+The <a class="xref" href="Nautilus.Json.JsonFile.html#Nautilus_Json_JsonFile_AlwaysIncludedJsonConverters">AlwaysIncludedJsonConverters</a> will always be used, regardless of whether you pass them.</dd>
   </dl>
 
 
@@ -606,10 +613,10 @@ function <a class="xref" href="Nautilus.Json.SaveDataCache.html#Nautilus_Json_Sa
   </dl>
 
 
-  <a id="Nautilus_Json_SaveDataCache_SaveWithConvertersAsync_" data-uid="Nautilus.Json.SaveDataCache.SaveWithConvertersAsync*"></a>
+  <a id="Nautilus_Json_SaveDataCache_SaveWithConvertersAsync_" data-uid="Nautilus.Json.SaveDataCache.SaveWithConvertersAsync*" data-overload></a>
 
   <h3 id="Nautilus_Json_SaveDataCache_SaveWithConvertersAsync_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.SaveDataCache.SaveWithConvertersAsync(Newtonsoft.Json.JsonConverter[])">
-  SaveWithConvertersAsync(params JsonConverter[])
+    <span dir="auto">SaveWithConvertersAsync(params JsonConverter[])</span>
   
   </h3>
 
@@ -624,7 +631,7 @@ function <a class="xref" href="Nautilus.Json.SaveDataCache.html#Nautilus_Json_Sa
   <dl class="parameters">
     <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
     <dd>Optional <span class="xref">Newtonsoft.Json.JsonConverter</span>s to be used for deserialization.
-            The <a class="xref" href="Nautilus.Json.JsonFile.html#Nautilus_Json_JsonFile_AlwaysIncludedJsonConverters">AlwaysIncludedJsonConverters</a> will always be used, regardless of whether you pass them.</dd>
+The <a class="xref" href="Nautilus.Json.JsonFile.html#Nautilus_Json_JsonFile_AlwaysIncludedJsonConverters">AlwaysIncludedJsonConverters</a> will always be used, regardless of whether you pass them.</dd>
   </dl>
 
   <h4 class="section">Returns</h4>

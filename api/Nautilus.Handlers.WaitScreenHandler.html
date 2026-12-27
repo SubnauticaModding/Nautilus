@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="Nautilus_Handlers_WaitScreenHandler" data-uid="Nautilus.Handlers.WaitScreenHandler" class="text-break">
-Class WaitScreenHandler  
+    <span dir="auto">Class WaitScreenHandler</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -152,10 +159,10 @@ Class WaitScreenHandler
 </h2>
 
 
-  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterAsyncLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterAsyncLoadTask*"></a>
+  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterAsyncLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterAsyncLoadTask*" data-overload></a>
 
   <h3 id="Nautilus_Handlers_WaitScreenHandler_RegisterAsyncLoadTask_System_String_System_Func_Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_System_Collections_IEnumerator__System_String_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterAsyncLoadTask(System.String,System.Func{Nautilus.Handlers.WaitScreenHandler.WaitScreenTask,System.Collections.IEnumerator},System.String)">
-  RegisterAsyncLoadTask(string, Func&lt;WaitScreenTask, IEnumerator&gt;, string)
+    <span dir="auto">RegisterAsyncLoadTask(string, Func&lt;WaitScreenTask, IEnumerator&gt;, string)</span>
   
   </h3>
 
@@ -177,13 +184,13 @@ similar at this time during the loading process. For that purpose, consider usin
   <dl class="parameters">
     <dt><code>modName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>The name of your mod. Will be displayed while this task is being worked on. Accepts a
-            language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
+language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
     <dt><code>loadingFunction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.html">WaitScreenHandler</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenTask</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>&gt;</dt>
     <dd>The function that will be called.</dd>
     <dt><code>description</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>An optional description to give users detailed information about what your task is
-            doing. Can be updated even while your task is executing by setting
-            <a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
+doing. Can be updated even while your task is executing by setting
+<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
   </dl>
 
 
@@ -197,10 +204,10 @@ similar at this time during the loading process. For that purpose, consider usin
 
 
 
-  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterEarlyAsyncLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterEarlyAsyncLoadTask*"></a>
+  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterEarlyAsyncLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterEarlyAsyncLoadTask*" data-overload></a>
 
   <h3 id="Nautilus_Handlers_WaitScreenHandler_RegisterEarlyAsyncLoadTask_System_String_System_Func_Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_System_Collections_IEnumerator__System_String_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterEarlyAsyncLoadTask(System.String,System.Func{Nautilus.Handlers.WaitScreenHandler.WaitScreenTask,System.Collections.IEnumerator},System.String)">
-  RegisterEarlyAsyncLoadTask(string, Func&lt;WaitScreenTask, IEnumerator&gt;, string)
+    <span dir="auto">RegisterEarlyAsyncLoadTask(string, Func&lt;WaitScreenTask, IEnumerator&gt;, string)</span>
   
   </h3>
 
@@ -223,13 +230,13 @@ scene and any GameObjects you create now will be destroyed once the in-game Main
   <dl class="parameters">
     <dt><code>modName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>The name of your mod. Will be displayed while this task is being worked on. Accepts a
-            language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
+language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
     <dt><code>loadingFunction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.html">WaitScreenHandler</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenTask</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>&gt;</dt>
     <dd>The function that will be called.</dd>
     <dt><code>description</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>An optional description to give users detailed information about what your task is
-            doing. Can be updated even while your task is executing by setting
-            <a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
+doing. Can be updated even while your task is executing by setting
+<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
   </dl>
 
 
@@ -243,10 +250,10 @@ scene and any GameObjects you create now will be destroyed once the in-game Main
 
 
 
-  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterEarlyLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterEarlyLoadTask*"></a>
+  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterEarlyLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterEarlyLoadTask*" data-overload></a>
 
   <h3 id="Nautilus_Handlers_WaitScreenHandler_RegisterEarlyLoadTask_System_String_System_Action_Nautilus_Handlers_WaitScreenHandler_WaitScreenTask__System_String_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterEarlyLoadTask(System.String,System.Action{Nautilus.Handlers.WaitScreenHandler.WaitScreenTask},System.String)">
-  RegisterEarlyLoadTask(string, Action&lt;WaitScreenTask&gt;, string)
+    <span dir="auto">RegisterEarlyLoadTask(string, Action&lt;WaitScreenTask&gt;, string)</span>
   
   </h3>
 
@@ -269,13 +276,13 @@ scene and any GameObjects you create now will be destroyed once the in-game Main
   <dl class="parameters">
     <dt><code>modName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>The name of your mod. Will be displayed while this task is being worked on. Accepts a
-            language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
+language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
     <dt><code>loadingFunction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.html">WaitScreenHandler</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenTask</a>&gt;</dt>
     <dd>The function that will be called.</dd>
     <dt><code>description</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>An optional description to give users detailed information about what your task is
-            doing. Can be updated even while your task is executing by setting
-            <a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
+doing. Can be updated even while your task is executing by setting
+<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
   </dl>
 
 
@@ -289,10 +296,10 @@ scene and any GameObjects you create now will be destroyed once the in-game Main
 
 
 
-  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterLateAsyncLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLateAsyncLoadTask*"></a>
+  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterLateAsyncLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLateAsyncLoadTask*" data-overload></a>
 
   <h3 id="Nautilus_Handlers_WaitScreenHandler_RegisterLateAsyncLoadTask_System_String_System_Func_Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_System_Collections_IEnumerator__System_String_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLateAsyncLoadTask(System.String,System.Func{Nautilus.Handlers.WaitScreenHandler.WaitScreenTask,System.Collections.IEnumerator},System.String)">
-  RegisterLateAsyncLoadTask(string, Func&lt;WaitScreenTask, IEnumerator&gt;, string)
+    <span dir="auto">RegisterLateAsyncLoadTask(string, Func&lt;WaitScreenTask, IEnumerator&gt;, string)</span>
   
   </h3>
 
@@ -311,13 +318,13 @@ that heavily rely on other GameObjects or singletons to be present, such as the 
   <dl class="parameters">
     <dt><code>modName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>The name of your mod. Will be displayed while this task is being worked on. Accepts a
-            language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
+language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
     <dt><code>loadingFunction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.html">WaitScreenHandler</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenTask</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>&gt;</dt>
     <dd>The function that will be called.</dd>
     <dt><code>description</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>An optional description to give users detailed information about what your task is
-            doing. Can be updated even while your task is executing by setting
-            <a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
+doing. Can be updated even while your task is executing by setting
+<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
   </dl>
 
 
@@ -331,10 +338,10 @@ that heavily rely on other GameObjects or singletons to be present, such as the 
 
 
 
-  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterLateLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLateLoadTask*"></a>
+  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterLateLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLateLoadTask*" data-overload></a>
 
   <h3 id="Nautilus_Handlers_WaitScreenHandler_RegisterLateLoadTask_System_String_System_Action_Nautilus_Handlers_WaitScreenHandler_WaitScreenTask__System_String_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLateLoadTask(System.String,System.Action{Nautilus.Handlers.WaitScreenHandler.WaitScreenTask},System.String)">
-  RegisterLateLoadTask(string, Action&lt;WaitScreenTask&gt;, string)
+    <span dir="auto">RegisterLateLoadTask(string, Action&lt;WaitScreenTask&gt;, string)</span>
   
   </h3>
 
@@ -353,13 +360,13 @@ that heavily rely on other GameObjects or singletons to be present, such as the 
   <dl class="parameters">
     <dt><code>modName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>The name of your mod. Will be displayed while this task is being worked on. Accepts a
-            language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
+language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
     <dt><code>loadingFunction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.html">WaitScreenHandler</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenTask</a>&gt;</dt>
     <dd>The function that will be called.</dd>
     <dt><code>description</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>An optional description to give users detailed information about what your task is
-            doing. Can be updated even while your task is executing by setting
-            <a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
+doing. Can be updated even while your task is executing by setting
+<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
   </dl>
 
 
@@ -373,10 +380,10 @@ that heavily rely on other GameObjects or singletons to be present, such as the 
 
 
 
-  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLoadTask*"></a>
+  <a id="Nautilus_Handlers_WaitScreenHandler_RegisterLoadTask_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLoadTask*" data-overload></a>
 
   <h3 id="Nautilus_Handlers_WaitScreenHandler_RegisterLoadTask_System_String_System_Action_Nautilus_Handlers_WaitScreenHandler_WaitScreenTask__System_String_" data-uid="Nautilus.Handlers.WaitScreenHandler.RegisterLoadTask(System.String,System.Action{Nautilus.Handlers.WaitScreenHandler.WaitScreenTask},System.String)">
-  RegisterLoadTask(string, Action&lt;WaitScreenTask&gt;, string)
+    <span dir="auto">RegisterLoadTask(string, Action&lt;WaitScreenTask&gt;, string)</span>
   
   </h3>
 
@@ -398,13 +405,13 @@ similar at this time during the loading process. For that purpose, consider usin
   <dl class="parameters">
     <dt><code>modName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>The name of your mod. Will be displayed while this task is being worked on. Accepts a
-            language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
+language key and can optionally be localised with <a class="xref" href="Nautilus.Handlers.LanguageHandler.html">LanguageHandler</a>.</dd>
     <dt><code>loadingFunction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.html">WaitScreenHandler</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenTask</a>&gt;</dt>
     <dd>The function that will be called.</dd>
     <dt><code>description</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>An optional description to give users detailed information about what your task is
-            doing. Can be updated even while your task is executing by setting
-            <a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
+doing. Can be updated even while your task is executing by setting
+<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html">WaitScreenHandler.WaitScreenTask</a>.<a class="xref" href="Nautilus.Handlers.WaitScreenHandler.WaitScreenTask.html#Nautilus_Handlers_WaitScreenHandler_WaitScreenTask_Status">Status</a>. Accepts language keys for localisation.</dd>
   </dl>
 
 

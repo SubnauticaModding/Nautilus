@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="Nautilus_Json_ExtensionMethods_JsonExtensions" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions" class="text-break">
-Class JsonExtensions  
+    <span dir="auto">Class JsonExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -152,10 +159,52 @@ Class JsonExtensions
 </h2>
 
 
-  <a id="Nautilus_Json_ExtensionMethods_JsonExtensions_LoadJsonAsync_" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.LoadJsonAsync*"></a>
+  <a id="Nautilus_Json_ExtensionMethods_JsonExtensions_LoadJson_" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.LoadJson*" data-overload></a>
+
+  <h3 id="Nautilus_Json_ExtensionMethods_JsonExtensions_LoadJson__1___0_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.LoadJson``1(``0,System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
+    <span dir="auto">LoadJson&lt;T&gt;(T, string, bool, params JsonConverter[])</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void LoadJson&lt;T&gt;(this T jsonObject, string path = null, bool createIfNotExist = true, params JsonConverter[] jsonConverters) where T : class</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>jsonObject</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>createIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Nautilus_Json_ExtensionMethods_JsonExtensions_LoadJsonAsync_" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.LoadJsonAsync*" data-overload></a>
 
   <h3 id="Nautilus_Json_ExtensionMethods_JsonExtensions_LoadJsonAsync__1___0_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.LoadJsonAsync``1(``0,System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
-  LoadJsonAsync&lt;T&gt;(T, string, bool, params JsonConverter[])
+    <span dir="auto">LoadJsonAsync&lt;T&gt;(T, string, bool, params JsonConverter[])</span>
   
   </h3>
 
@@ -199,10 +248,10 @@ Class JsonExtensions
 
 
 
-  <a id="Nautilus_Json_ExtensionMethods_JsonExtensions_LoadJson_" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.LoadJson*"></a>
+  <a id="Nautilus_Json_ExtensionMethods_JsonExtensions_SaveJson_" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.SaveJson*" data-overload></a>
 
-  <h3 id="Nautilus_Json_ExtensionMethods_JsonExtensions_LoadJson__1___0_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.LoadJson``1(``0,System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
-  LoadJson&lt;T&gt;(T, string, bool, params JsonConverter[])
+  <h3 id="Nautilus_Json_ExtensionMethods_JsonExtensions_SaveJson__1___0_System_String_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.SaveJson``1(``0,System.String,Newtonsoft.Json.JsonConverter[])">
+    <span dir="auto">SaveJson&lt;T&gt;(T, string, params JsonConverter[])</span>
   
   </h3>
 
@@ -210,7 +259,7 @@ Class JsonExtensions
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void LoadJson&lt;T&gt;(this T jsonObject, string path = null, bool createIfNotExist = true, params JsonConverter[] jsonConverters) where T : class</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SaveJson&lt;T&gt;(this T jsonObject, string path = null, params JsonConverter[] jsonConverters) where T : class</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -218,8 +267,6 @@ Class JsonExtensions
     <dt><code>jsonObject</code> <span class="xref">T</span></dt>
     <dd></dd>
     <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-    <dt><code>createIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd></dd>
     <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
     <dd></dd>
@@ -241,10 +288,10 @@ Class JsonExtensions
 
 
 
-  <a id="Nautilus_Json_ExtensionMethods_JsonExtensions_SaveJsonAsync_" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.SaveJsonAsync*"></a>
+  <a id="Nautilus_Json_ExtensionMethods_JsonExtensions_SaveJsonAsync_" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.SaveJsonAsync*" data-overload></a>
 
   <h3 id="Nautilus_Json_ExtensionMethods_JsonExtensions_SaveJsonAsync__1___0_System_String_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.SaveJsonAsync``1(``0,System.String,Newtonsoft.Json.JsonConverter[])">
-  SaveJsonAsync&lt;T&gt;(T, string, params JsonConverter[])
+    <span dir="auto">SaveJsonAsync&lt;T&gt;(T, string, params JsonConverter[])</span>
   
   </h3>
 
@@ -270,46 +317,6 @@ Class JsonExtensions
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
     <dd></dd>
   </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="Nautilus_Json_ExtensionMethods_JsonExtensions_SaveJson_" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.SaveJson*"></a>
-
-  <h3 id="Nautilus_Json_ExtensionMethods_JsonExtensions_SaveJson__1___0_System_String_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Json.ExtensionMethods.JsonExtensions.SaveJson``1(``0,System.String,Newtonsoft.Json.JsonConverter[])">
-  SaveJson&lt;T&gt;(T, string, params JsonConverter[])
-  
-  </h3>
-
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SaveJson&lt;T&gt;(this T jsonObject, string path = null, params JsonConverter[] jsonConverters) where T : class</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>jsonObject</code> <span class="xref">T</span></dt>
-    <dd></dd>
-    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-    <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
-    <dd></dd>
-  </dl>
-
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="Nautilus_Utility_MaterialLibrary" data-uid="Nautilus.Utility.MaterialLibrary" class="text-break">
-Class MaterialLibrary  
+    <span dir="auto">Class MaterialLibrary</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -155,10 +162,10 @@ method, or applied generically across the entirety of a custom prefab via the
 </h2>
 
 
-  <a id="Nautilus_Utility_MaterialLibrary_FetchMaterial_" data-uid="Nautilus.Utility.MaterialLibrary.FetchMaterial*"></a>
+  <a id="Nautilus_Utility_MaterialLibrary_FetchMaterial_" data-uid="Nautilus.Utility.MaterialLibrary.FetchMaterial*" data-overload></a>
 
   <h3 id="Nautilus_Utility_MaterialLibrary_FetchMaterial_System_String_IOut_UnityEngine_Material__System_Boolean_" data-uid="Nautilus.Utility.MaterialLibrary.FetchMaterial(System.String,IOut{UnityEngine.Material},System.Boolean)">
-  FetchMaterial(string, IOut&lt;Material&gt;, bool)
+    <span dir="auto">FetchMaterial(string, IOut&lt;Material&gt;, bool)</span>
   
   </h3>
 
@@ -196,10 +203,10 @@ and loads it from its path, if an entry for it exists.</div>
 
 
 
-  <a id="Nautilus_Utility_MaterialLibrary_FetchMaterials_" data-uid="Nautilus.Utility.MaterialLibrary.FetchMaterials*"></a>
+  <a id="Nautilus_Utility_MaterialLibrary_FetchMaterials_" data-uid="Nautilus.Utility.MaterialLibrary.FetchMaterials*" data-overload></a>
 
   <h3 id="Nautilus_Utility_MaterialLibrary_FetchMaterials_System_String___IOut_UnityEngine_Material____System_Boolean_" data-uid="Nautilus.Utility.MaterialLibrary.FetchMaterials(System.String[],IOut{UnityEngine.Material[]},System.Boolean)">
-  FetchMaterials(string[], IOut&lt;Material[]&gt;, bool)
+    <span dir="auto">FetchMaterials(string[], IOut&lt;Material[]&gt;, bool)</span>
   
   </h3>
 
@@ -219,10 +226,10 @@ for those that it fails to find.</div>
     <dd>An array of the exact names of the materials that you wish to retrieve, as seen in-game. Case-sensitive!</dd>
     <dt><code>foundMaterials</code> <span class="xref">IOut</span>&lt;<span class="xref">Material</span>[]&gt;</dt>
     <dd>The <span class="xref">TaskResult&lt;&gt;</span> to load the vanilla materials into, if found.
-            Will contain as many of the requested vanilla materials as can be found within the library.</dd>
+Will contain as many of the requested vanilla materials as can be found within the library.</dd>
     <dt><code>warnIfFailed</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd>Whether Nautilus should log a warning if one of the requested
-            <code class="paramref">materialNames</code> can not be found in the library.</dd>
+<code class="paramref">materialNames</code> can not be found in the library.</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
@@ -241,10 +248,10 @@ for those that it fails to find.</div>
 
 
 
-  <a id="Nautilus_Utility_MaterialLibrary_GetMaterialPath_" data-uid="Nautilus.Utility.MaterialLibrary.GetMaterialPath*"></a>
+  <a id="Nautilus_Utility_MaterialLibrary_GetMaterialPath_" data-uid="Nautilus.Utility.MaterialLibrary.GetMaterialPath*" data-overload></a>
 
   <h3 id="Nautilus_Utility_MaterialLibrary_GetMaterialPath_System_String_" data-uid="Nautilus.Utility.MaterialLibrary.GetMaterialPath(System.String)">
-  GetMaterialPath(string)
+    <span dir="auto">GetMaterialPath(string)</span>
   
   </h3>
 
@@ -266,8 +273,8 @@ for those that it fails to find.</div>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd>The path to the resource which should be loaded in order to retrieve the specified material.
-            Points to either a material, prefab, or scene prefab file. Returns an empty string if the provided
-            <code class="paramref">materialName</code> does not have an entry within the library.</dd>
+Points to either a material, prefab, or scene prefab file. Returns an empty string if the provided
+<code class="paramref">materialName</code> does not have an entry within the library.</dd>
   </dl>
 
 

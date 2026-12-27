@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="Nautilus_Utility_JsonUtils" data-uid="Nautilus.Utility.JsonUtils" class="text-break">
-Class JsonUtils  
+    <span dir="auto">Class JsonUtils</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -152,40 +159,94 @@ Class JsonUtils
 </h2>
 
 
-  <a id="Nautilus_Utility_JsonUtils_LoadAsync_" data-uid="Nautilus.Utility.JsonUtils.LoadAsync*"></a>
+  <a id="Nautilus_Utility_JsonUtils_Load_" data-uid="Nautilus.Utility.JsonUtils.Load*" data-overload></a>
 
-  <h3 id="Nautilus_Utility_JsonUtils_LoadAsync__1_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.LoadAsync``1(System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
-  LoadAsync&lt;T&gt;(string, bool, params JsonConverter[])
+  <h3 id="Nautilus_Utility_JsonUtils_Load__1___0_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.Load``1(``0,System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
+    <span dir="auto">Load&lt;T&gt;(T, string, bool, params JsonConverter[])</span>
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary">Loads data from the JSON file at <code class="paramref">path</code> into the <code class="paramref">jsonObject</code>.</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;T&gt; LoadAsync&lt;T&gt;(string path = null, bool createFileIfNotExist = true, params JsonConverter[] jsonConverters) where T : class, new()</code></pre>
+    <pre><code class="lang-csharp hljs">public static void Load&lt;T&gt;(T jsonObject, string path = null, bool createFileIfNotExist = true, params JsonConverter[] jsonConverters) where T : class</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>jsonObject</code> <span class="xref">T</span></dt>
+    <dd>The <code class="typeparamref">T</code> instance to popular with JSON data.</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd>The path on disk at which the JSON file can be found.</dd>
+    <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd>Whether a new JSON file should be created with default values if it does not
+already exist.</dd>
+    <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
+    <dd>An array of <span class="xref">Newtonsoft.Json.JsonConverter</span>s to be used for deserialization.</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd>The type of <code class="paramref">jsonObject</code> to populate with JSON data.</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <dl class="typelist seealso">
+    <dt>See Also</dt>
+    <dd>
+    <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Load__1_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___">Load&lt;T&gt;(string, bool, params JsonConverter[])</a></div>
+    <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Save__1___0_System_String_Newtonsoft_Json_JsonConverter___">Save&lt;T&gt;(T, string, params JsonConverter[])</a></div>
+    </dd>
+  </dl>
+
+
+  <a id="Nautilus_Utility_JsonUtils_Load_" data-uid="Nautilus.Utility.JsonUtils.Load*" data-overload></a>
+
+  <h3 id="Nautilus_Utility_JsonUtils_Load__1_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.Load``1(System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
+    <span dir="auto">Load&lt;T&gt;(string, bool, params JsonConverter[])</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary">Create an instance of <code class="typeparamref">T</code>, populated with data from the JSON file at the given 
+<code class="paramref">path</code>.</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Load&lt;T&gt;(string path = null, bool createFileIfNotExist = true, params JsonConverter[] jsonConverters) where T : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd>The path on disk at which the JSON file can be found.</dd>
     <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd></dd>
+    <dd>Whether a new JSON file should be created with default values if it does not 
+already exist.</dd>
     <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
-    <dd></dd>
+    <dd>An array of <span class="xref">Newtonsoft.Json.JsonConverter</span>s to be used for deserialization.</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;T&gt;</dt>
-    <dd></dd>
+    <dt><span class="xref">T</span></dt>
+    <dd>The <code class="typeparamref">T</code> instance populated with data from the JSON file at
+<code class="paramref">path</code>, or default values if it cannot be found or an error is encountered while parsing the
+file.</dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>T</code></dt>
-    <dd></dd>
+    <dd>The type of object to initialise and populate with JSON data.</dd>
   </dl>
 
 
@@ -195,12 +256,19 @@ Class JsonUtils
 
 
 
+  <dl class="typelist seealso">
+    <dt>See Also</dt>
+    <dd>
+    <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Load__1___0_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___">Load&lt;T&gt;(T, string, bool, params JsonConverter[])</a></div>
+    <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Save__1___0_System_String_Newtonsoft_Json_JsonConverter___">Save&lt;T&gt;(T, string, params JsonConverter[])</a></div>
+    </dd>
+  </dl>
 
 
-  <a id="Nautilus_Utility_JsonUtils_LoadAsync_" data-uid="Nautilus.Utility.JsonUtils.LoadAsync*"></a>
+  <a id="Nautilus_Utility_JsonUtils_LoadAsync_" data-uid="Nautilus.Utility.JsonUtils.LoadAsync*" data-overload></a>
 
   <h3 id="Nautilus_Utility_JsonUtils_LoadAsync__1___0_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.LoadAsync``1(``0,System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
-  LoadAsync&lt;T&gt;(T, string, bool, params JsonConverter[])
+    <span dir="auto">LoadAsync&lt;T&gt;(T, string, bool, params JsonConverter[])</span>
   
   </h3>
 
@@ -244,116 +312,10 @@ Class JsonUtils
 
 
 
-  <a id="Nautilus_Utility_JsonUtils_Load_" data-uid="Nautilus.Utility.JsonUtils.Load*"></a>
+  <a id="Nautilus_Utility_JsonUtils_LoadAsync_" data-uid="Nautilus.Utility.JsonUtils.LoadAsync*" data-overload></a>
 
-  <h3 id="Nautilus_Utility_JsonUtils_Load__1_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.Load``1(System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
-  Load&lt;T&gt;(string, bool, params JsonConverter[])
-  
-  </h3>
-
-  <div class="markdown level1 summary">Create an instance of <code class="typeparamref">T</code>, populated with data from the JSON file at the given 
-<code class="paramref">path</code>.</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static T Load&lt;T&gt;(string path = null, bool createFileIfNotExist = true, params JsonConverter[] jsonConverters) where T : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd>The path on disk at which the JSON file can be found.</dd>
-    <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd>Whether a new JSON file should be created with default values if it does not 
-            already exist.</dd>
-    <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
-    <dd>An array of <span class="xref">Newtonsoft.Json.JsonConverter</span>s to be used for deserialization.</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">T</span></dt>
-    <dd>The <code class="typeparamref">T</code> instance populated with data from the JSON file at
-            <code class="paramref">path</code>, or default values if it cannot be found or an error is encountered while parsing the
-            file.</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd>The type of object to initialise and populate with JSON data.</dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <dl class="typelist seealso">
-    <dt>See Also</dt>
-    <dd>
-    <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Load__1___0_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___">Load&lt;T&gt;(T, string, bool, params JsonConverter[])</a></div>
-    <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Save__1___0_System_String_Newtonsoft_Json_JsonConverter___">Save&lt;T&gt;(T, string, params JsonConverter[])</a></div>
-    </dd>
-  </dl>
-
-
-  <a id="Nautilus_Utility_JsonUtils_Load_" data-uid="Nautilus.Utility.JsonUtils.Load*"></a>
-
-  <h3 id="Nautilus_Utility_JsonUtils_Load__1___0_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.Load``1(``0,System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
-  Load&lt;T&gt;(T, string, bool, params JsonConverter[])
-  
-  </h3>
-
-  <div class="markdown level1 summary">Loads data from the JSON file at <code class="paramref">path</code> into the <code class="paramref">jsonObject</code>.</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void Load&lt;T&gt;(T jsonObject, string path = null, bool createFileIfNotExist = true, params JsonConverter[] jsonConverters) where T : class</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>jsonObject</code> <span class="xref">T</span></dt>
-    <dd>The <code class="typeparamref">T</code> instance to popular with JSON data.</dd>
-    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd>The path on disk at which the JSON file can be found.</dd>
-    <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd>Whether a new JSON file should be created with default values if it does not
-            already exist.</dd>
-    <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
-    <dd>An array of <span class="xref">Newtonsoft.Json.JsonConverter</span>s to be used for deserialization.</dd>
-  </dl>
-
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd>The type of <code class="paramref">jsonObject</code> to populate with JSON data.</dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <dl class="typelist seealso">
-    <dt>See Also</dt>
-    <dd>
-    <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Load__1_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___">Load&lt;T&gt;(string, bool, params JsonConverter[])</a></div>
-    <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Save__1___0_System_String_Newtonsoft_Json_JsonConverter___">Save&lt;T&gt;(T, string, params JsonConverter[])</a></div>
-    </dd>
-  </dl>
-
-
-  <a id="Nautilus_Utility_JsonUtils_SaveAsync_" data-uid="Nautilus.Utility.JsonUtils.SaveAsync*"></a>
-
-  <h3 id="Nautilus_Utility_JsonUtils_SaveAsync__1___0_System_String_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.SaveAsync``1(``0,System.String,Newtonsoft.Json.JsonConverter[])">
-  SaveAsync&lt;T&gt;(T, string, params JsonConverter[])
+  <h3 id="Nautilus_Utility_JsonUtils_LoadAsync__1_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.LoadAsync``1(System.String,System.Boolean,Newtonsoft.Json.JsonConverter[])">
+    <span dir="auto">LoadAsync&lt;T&gt;(string, bool, params JsonConverter[])</span>
   
   </h3>
 
@@ -361,14 +323,14 @@ Class JsonUtils
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task SaveAsync&lt;T&gt;(T jsonObject, string path = null, params JsonConverter[] jsonConverters) where T : class</code></pre>
+    <pre><code class="lang-csharp hljs">public static Task&lt;T&gt; LoadAsync&lt;T&gt;(string path = null, bool createFileIfNotExist = true, params JsonConverter[] jsonConverters) where T : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>jsonObject</code> <span class="xref">T</span></dt>
-    <dd></dd>
     <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>createFileIfNotExist</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd></dd>
     <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
     <dd></dd>
@@ -376,7 +338,7 @@ Class JsonUtils
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;T&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -395,10 +357,10 @@ Class JsonUtils
 
 
 
-  <a id="Nautilus_Utility_JsonUtils_Save_" data-uid="Nautilus.Utility.JsonUtils.Save*"></a>
+  <a id="Nautilus_Utility_JsonUtils_Save_" data-uid="Nautilus.Utility.JsonUtils.Save*" data-overload></a>
 
   <h3 id="Nautilus_Utility_JsonUtils_Save__1___0_System_String_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.Save``1(``0,System.String,Newtonsoft.Json.JsonConverter[])">
-  Save&lt;T&gt;(T, string, params JsonConverter[])
+    <span dir="auto">Save&lt;T&gt;(T, string, params JsonConverter[])</span>
   
   </h3>
 
@@ -441,6 +403,51 @@ creating it if it does not exist.</div>
     <div><a class="xref" href="Nautilus.Utility.JsonUtils.html#Nautilus_Utility_JsonUtils_Load__1_System_String_System_Boolean_Newtonsoft_Json_JsonConverter___">Load&lt;T&gt;(string, bool, params JsonConverter[])</a></div>
     </dd>
   </dl>
+
+
+  <a id="Nautilus_Utility_JsonUtils_SaveAsync_" data-uid="Nautilus.Utility.JsonUtils.SaveAsync*" data-overload></a>
+
+  <h3 id="Nautilus_Utility_JsonUtils_SaveAsync__1___0_System_String_Newtonsoft_Json_JsonConverter___" data-uid="Nautilus.Utility.JsonUtils.SaveAsync``1(``0,System.String,Newtonsoft.Json.JsonConverter[])">
+    <span dir="auto">SaveAsync&lt;T&gt;(T, string, params JsonConverter[])</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task SaveAsync&lt;T&gt;(T jsonObject, string path = null, params JsonConverter[] jsonConverters) where T : class</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>jsonObject</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>jsonConverters</code> <span class="xref">JsonConverter</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
 
 
 
