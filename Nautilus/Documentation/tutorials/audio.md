@@ -1,6 +1,6 @@
 # FMOD and Custom Audio
 
-This is a tutorial on adding custom sounds to Subnautica using FMOD.
+This is a tutorial on adding custom sounds to Subnautica that integrate seamlessly with FMOD systems.
 
 ## What is FMOD?
 
