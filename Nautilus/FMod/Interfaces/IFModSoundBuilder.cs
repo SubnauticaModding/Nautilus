@@ -12,7 +12,7 @@ public interface IFModSoundBuilder
     /// Sets the current mode to <paramref name="mode"/>, overriding any previous value.
     /// </summary>
     /// <param name="mode">The set of mode flags to use for the sound.
-    /// <see href="https://documentation.help/fmod-studio-api/FMOD_MODE.html">See here for documentation</see>.</param>
+    /// <see href="https://fmod.com/docs/2.01/api/core-api-common.html#fmod_mode">See here for documentation</see>.</param>
     /// <returns>A reference to the builder for further setup.</returns>
     public IFModSoundBuilder SetMode(MODE mode);
     /// <summary>
@@ -36,13 +36,13 @@ public interface IFModSoundBuilder
     /// <returns>A reference to the builder for further setup.</returns>
     public IFModSoundBuilder SetModeMusic(bool looping = false);
     /// <summary>
-    /// Sets the fade duration for the sound, which applies when it is stopped.
+    /// Sets the fade-out duration for this sound. The sound begins to fade out when the sound event is stopped.
     /// </summary>
-    /// <param name="fadeDuration">The length of the fade in seconds.</param>
+    /// <param name="fadeDuration">The length of the fade-out in seconds.</param>
     /// <returns>A reference to the builder for further setup.</returns>
     public IFModSoundBuilder SetFadeDuration(float fadeDuration);
     /// <summary>
-    /// Uses a sound from the sound source that matches the name defined in <paramref ref="clipName"/>. Does not use file extensions.
+    /// Uses a sound from the sound source that matches the provided name. Does not use file extensions.
     /// </summary>
     /// <param name="clipName">The name of the sound to load. File extensions should not be used.</param>
     /// <returns>A reference to the builder for further setup.</returns>

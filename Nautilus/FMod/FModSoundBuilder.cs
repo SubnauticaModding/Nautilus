@@ -8,7 +8,7 @@ using Nautilus.Utility;
 namespace Nautilus.FMod;
 
 /// <summary>
-/// Allows for easy creation and registration of sounds from an Asset Bundle.
+/// Allows for easy creation and registration of many sounds from a folder or Asset Bundle.
 /// </summary>
 public class FModSoundBuilder : IFModSoundBuilder
 {
