@@ -67,6 +67,8 @@ This is a concept created by Unknown Worlds, rather than a core part of FMOD (it
 that holds fields for an event's `path` and `id`. These are used by the vast majority of the game's sound systems.
 In many cases, the game's system only uses the path, but it's a good practice to set both values (for custom sounds, the path and ID are often interchangeable).
 
+![An FMODAsset ScriptableObject in the Unity Editor where the asset name is garry underscore idle and path field is event colon slash creature slash garry slash idle and id field is open curly bracket 8fe12e63 dash 374e dash 469a dash 8416 dash 19eb187b7fe9 close curly bracket](../images/tutorials/fmod-asset-example-garry-idle.png)
+
 To quickly create an FMOD Asset, you can call
 [AudioUtils.GetFmodAsset](https://subnauticamodding.github.io/Nautilus/api/Nautilus.Utility.AudioUtils.html#Nautilus_Utility_AudioUtils_GetFmodAsset_System_String_System_String_),
 store the result, and use it as needed.
