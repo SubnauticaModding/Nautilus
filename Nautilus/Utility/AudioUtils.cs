@@ -5,6 +5,9 @@ using System.Runtime.InteropServices;
 using FMOD;
 using FMOD.Studio;
 using FMODUnity;
+using Nautilus.FMod;
+using Nautilus.FMod.Interfaces;
+using Nautilus.Patchers;
 using UnityEngine;
 
 namespace Nautilus.Utility;
@@ -140,6 +143,71 @@ public static partial class AudioUtils
             asset.id = id;
         }
         return asset;
+    }
+
+    /// <summary>
+    /// Retrieves the length of an FMOD asset audio clip with respect to the given <see cref="TIMEUNIT"/> (default is milliseconds).
+    /// </summary>
+    /// <param name="asset">The FMOD asset to retrieve the length of</param>
+    /// <param name="timeUnit">The time unit to retrieve the duration in. Milliseconds (MS) is the most common.
+    /// Milliseconds are always returned when this asset is not a custom sound.</param>
+    /// <returns>The duration of the given FMOD asset</returns>
+    public static uint GetFmodAssetDuration(FMODAsset asset, TIMEUNIT timeUnit = TIMEUNIT.MS)
+    {
+        uint length;
+        RESULT result;
+        
+        if (CustomSoundPatcher.CustomFModSounds.ContainsKey(asset.id))
+        {
+            InternalLogger.Error($"Cannot retrieve length data for multi FMOD asset {asset} with AudioUtils.GetFmodAssetDuration. " +
+                                 $"Use AudioUtils.GetMultiFmodAssetDuration instead. Returning 0.");
+            return 0;
+        }
+        
+        // Some mods only use the path when creating FMOD assets, so check for that too
+        if (CustomSoundPatcher.CustomSounds.TryGetValue(asset.id, out var sound) || 
+            CustomSoundPatcher.CustomSounds.TryGetValue(asset.path, out sound))
+        {
+            result = sound.getLength(out length, timeUnit);
+        }
+        else
+        {
+            // Not a custom sound
+            FMODUWE.GetEventDescription(asset.path, out var eventDescription);
+            result = eventDescription.getLength(out int sLength);
+            length = (uint) sLength;
+        }
+        
+        if (result == RESULT.OK) return length;
+        
+        InternalLogger.Error($"Error retrieving asset duration for {asset}: {result}");
+        return length;
+    }
+    
+    /// <summary>
+    /// Retrieves the duration of a specific <see cref="Sound"/> for an <see cref="FModMultiSounds"/>
+    /// </summary>
+    /// <param name="fmodAsset">The asset to retrieve the duration from</param>
+    /// <param name="soundIndex">The index of the sound you want to access </param>
+    /// <param name="timeUnit">The time unit to retrieve the duration in. Milliseconds (MS) is the most common</param>
+    /// <returns>The duration of the specified <see cref="Sound"/> in the given FMOD asset</returns>
+    public static uint GetMultiFmodAssetDuration(FMODAsset fmodAsset, int soundIndex = 0, TIMEUNIT timeUnit = TIMEUNIT.MS)
+    {
+        if (!CustomSoundPatcher.CustomFModSounds.TryGetValue(fmodAsset.id, out var asset))
+        {
+            InternalLogger.Error($"Custom FMOD Multi Sound not found for id = {fmodAsset.id} | Returning 0 for duration");
+            return 0;
+        }
+
+        if (asset is not IFModMultiSound multiSound)
+        {
+            InternalLogger.Error($"FMOD Sound found for \"{fmodAsset.id}\", but it is not a multi sound! | Returning 0 for duration");
+            return 0;
+        }
+        
+        var sound = multiSound.GetSoundClips()[soundIndex];
+        sound.getLength(out uint length, timeUnit);
+        return length;
     }
 
     private static Sound CreateSoundFromAudioClip(AudioClip audioClip, MODE mode)
